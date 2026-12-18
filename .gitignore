@@ -1,0 +1,7 @@
+# Exclude large raw source assets and local helper scripts
+assets/source_video.mp4
+assets/raw/
+publish_github.py
+__pycache__/
+.DS_Store
+Thumbs.db

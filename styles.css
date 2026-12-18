@@ -1,0 +1,1372 @@
+/* ==========================================================================
+   Adarsh weds Shivpriya — Traditional Wada Interactive Wedding Invitation
+   ========================================================================== */
+
+:root {
+  --gold-bright: #f7dc94;
+  --gold-mid: #d7a64d;
+  --gold-deep: #9c6b1f;
+  --teak-dark: #140b05;
+  --teak-mid: #28160b;
+  --marigold: #e88b23;
+  --vermilion: #a83226;
+  --cream: #fbf4e4;
+  --cream-muted: rgba(251, 244, 228, 0.78);
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--teak-dark);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--teak-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #2c180c 0%, #140b05 72%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  text-align: center;
+  padding: 2rem;
+  max-width: 380px;
+  width: 90%;
+}
+
+.preloader-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.emblem-ornament {
+  color: var(--gold-mid);
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.emblem-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fff2c6 0%, #e4b85e 52%, #a87624 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.preloader-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--cream-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+
+.preloader-bar-track {
+  height: 3px;
+  width: 100%;
+  background: rgba(247, 220, 148, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  border-radius: 99px;
+  transition: width 0.25s ease-out;
+}
+
+.preloader-status {
+  margin-top: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 220, 148, 0.65);
+}
+
+/* ==========================================================================
+   PROGRESS BAR & CHAPTER NAVIGATION
+   ========================================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 600;
+  background: linear-gradient(90deg, var(--marigold), var(--gold-bright));
+  box-shadow: 0 0 10px rgba(247, 220, 148, 0.65);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+body.entered .scroll-progress-bar {
+  opacity: 1;
+}
+
+.chapter-nav {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+body.entered .chapter-nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chapter-dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(247, 220, 148, 0.7);
+  background: rgba(20, 11, 5, 0.55);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chapter-dot span {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(20, 11, 5, 0.82);
+  border: 1px solid rgba(247, 220, 148, 0.3);
+  padding: 0.28rem 0.65rem;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.chapter-dot:hover span,
+.chapter-dot.active span {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.chapter-dot.active {
+  background: var(--gold-bright);
+  transform: scale(1.28);
+  box-shadow: 0 0 12px rgba(247, 220, 148, 0.85);
+}
+
+/* ==========================================================================
+   ASPECT-LOCKED 16:9 SCENE FRAME
+   Keeps every % coordinate pixel-accurate across all screen ratios!
+   ========================================================================== */
+.scene-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* 16:9 cover box */
+  width: max(100vw, 177.7778vh);
+  height: max(100vh, 56.25vw);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ==========================================================================
+   STAGE 1: OPENING WADA EXTERIOR MOTION GRAPHIC
+   ========================================================================== */
+.stage-exterior {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  background: var(--teak-dark);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.stage-exterior.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.exterior-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, filter;
+  transform-origin: 50% 62%;
+  transition: transform 2.2s cubic-bezier(0.4, 0.02, 0.22, 1), opacity 1.1s ease 1.15s;
+}
+
+.stage-exterior.is-zooming .exterior-camera {
+  transform: scale(5.6);
+  opacity: 0;
+}
+
+.layer-courtyard-peek {
+  position: absolute;
+  left: 39%;
+  top: 41%;
+  width: 22%;
+  height: 43%;
+  object-fit: cover;
+  filter: brightness(0.88) contrast(1.04);
+  transition: filter 1.2s ease, transform 2.2s ease;
+}
+
+.stage-exterior.is-opening .layer-courtyard-peek {
+  filter: brightness(1.05) contrast(1.02);
+}
+
+/* Doorway Portal — exact chroma-keyed coordinates from layout_meta.json */
+.doorway-portal {
+  position: absolute;
+  left: 40.55%;
+  top: 42.55%;
+  width: 18.48%;
+  height: 39.55%;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  z-index: 5;
+  outline: none;
+}
+
+.door-wing {
+  position: absolute;
+  top: 0;
+  width: 50.4%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 1.45s cubic-bezier(0.22, 0.78, 0.22, 1), filter 1.2s ease;
+}
+
+.door-wing img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+
+.door-left-wing {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door-right-wing {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Subtle hover invitation on closed doors */
+.doorway-portal:hover .door-left-wing {
+  transform: rotateY(-7deg);
+}
+
+.doorway-portal:hover .door-right-wing {
+  transform: rotateY(7deg);
+}
+
+/* Doors swing open independently! */
+.stage-exterior.is-opening .door-left-wing {
+  transform: rotateY(-108deg);
+  filter: brightness(0.72);
+}
+
+.stage-exterior.is-opening .door-right-wing {
+  transform: rotateY(108deg);
+  filter: brightness(0.72);
+}
+
+.door-seam-shadow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: rgba(10, 5, 2, 0.7);
+  filter: blur(1.5px);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.stage-exterior.is-opening .door-seam-shadow {
+  opacity: 0;
+}
+
+/* Subtle golden shimmer on the brass knockers */
+.door-knocker-glow {
+  position: absolute;
+  top: 49%;
+  width: 26%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.55) 0%, rgba(255, 196, 70, 0) 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: knockerPulse 2.8s ease-in-out infinite;
+}
+
+.door-left-wing .door-knocker-glow {
+  right: 14%;
+}
+
+.door-right-wing .door-knocker-glow {
+  left: 14%;
+  animation-delay: 0.35s;
+}
+
+@keyframes knockerPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.92); }
+  50% { opacity: 0.85; transform: scale(1.18); }
+}
+
+/* Chroma-keyed Facade sitting directly over the doorway edges */
+.layer-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Swaying Top-Left Tree Layer */
+.layer-ext-tree {
+  position: absolute;
+  left: -0.6%;
+  top: -0.6%;
+  width: 45.2%;
+  height: 47.2%;
+  object-fit: fill;
+  z-index: 14;
+  pointer-events: none;
+  transform-origin: 4% 4%;
+  animation: treeBreeze 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes treeBreeze {
+  0%, 100% {
+    transform: rotate(0deg) skewX(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(1.35deg) skewX(0.9deg) scale(1.012);
+  }
+  65% {
+    transform: rotate(-0.85deg) skewX(-0.6deg) scale(0.996);
+  }
+}
+
+/* Dappled sunlight shimmer */
+.dappled-light {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 36% at 18% 36%, rgba(255, 232, 165, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 22% 30% at 84% 38%, rgba(255, 224, 150, 0.10) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: sunlightDrift 7.5s ease-in-out infinite;
+}
+
+@keyframes sunlightDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(1.2%, 0.8%) scale(1.04); opacity: 1; }
+}
+
+/* ==========================================================================
+   ANIMATED BURNING DIYAS (REALISTIC FLICKERING FLAMES + HALO)
+   ========================================================================== */
+.diya-flame-anchor {
+  position: absolute;
+  z-index: 18;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+/* Exterior standing brass samais */
+.ext-diya-left {
+  left: 34.45%;
+  top: 72.1%;
+}
+
+.ext-diya-right {
+  left: 65.05%;
+  top: 72.1%;
+}
+
+/* Courtyard diyas */
+.ct-diya-tulsi-l {
+  left: 41.9%;
+  top: 86.2%;
+}
+
+.ct-diya-tulsi-r {
+  left: 58.15%;
+  top: 86.2%;
+}
+
+.ct-diya-samai-l {
+  left: 31.85%;
+  top: 59.8%;
+}
+
+.ct-diya-samai-r {
+  left: 68.15%;
+  top: 59.8%;
+}
+
+.ct-diya-niche-l {
+  left: 28.85%;
+  top: 48.9%;
+}
+
+.ct-diya-niche-r {
+  left: 71.0%;
+  top: 48.9%;
+}
+
+.diya-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 120, 0.7) 0%,
+    rgba(255, 165, 40, 0.35) 35%,
+    rgba(255, 110, 15, 0) 72%
+  );
+  mix-blend-mode: screen;
+  animation: haloPulse 1.9s ease-in-out infinite alternate;
+}
+
+.diya-halo.small {
+  width: 58px;
+  height: 58px;
+}
+
+.diya-halo.tiny {
+  width: 34px;
+  height: 34px;
+}
+
+@keyframes haloPulse {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.72; }
+  50% { transform: translate(-50%, -52%) scale(1.09); opacity: 0.96; }
+  100% { transform: translate(-50%, -49%) scale(0.98); opacity: 0.84; }
+}
+
+.diya-flame {
+  position: relative;
+  width: 16px;
+  height: 34px;
+  transform-origin: bottom center;
+  animation: flameFlicker 1.35s ease-in-out infinite;
+}
+
+.diya-flame.small {
+  width: 11px;
+  height: 22px;
+}
+
+.diya-flame.tiny {
+  width: 7px;
+  height: 14px;
+}
+
+.diya-flame.flame-delay {
+  animation-delay: -0.45s;
+  animation-duration: 1.52s;
+}
+
+.diya-flame.flame-delay-2 {
+  animation-delay: -0.85s;
+  animation-duration: 1.25s;
+}
+
+.flame-outer,
+.flame-inner,
+.flame-core {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+}
+
+.flame-outer {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 70%, #ffea8a 0%, #ff9d1c 48%, rgba(255, 78, 0, 0) 92%);
+  filter: blur(1.4px);
+}
+
+.flame-inner {
+  width: 66%;
+  height: 76%;
+  bottom: 2px;
+  background: radial-gradient(ellipse at 50% 72%, #fffce0 0%, #ffd24d 55%, rgba(255, 136, 0, 0.2) 100%);
+  filter: blur(0.6px);
+}
+
+.flame-core {
+  width: 34%;
+  height: 44%;
+  bottom: 3px;
+  background: #ffffff;
+  filter: blur(0.8px);
+  opacity: 0.92;
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); }
+  20% { transform: scaleY(1.13) scaleX(0.92) skewX(-4deg); }
+  45% { transform: scaleY(0.93) scaleX(1.06) skewX(3deg); }
+  70% { transform: scaleY(1.08) scaleX(0.95) skewX(-2deg); }
+  85% { transform: scaleY(0.96) scaleX(1.03) skewX(2deg); }
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Exterior Top Crest & Enter Prompt */
+.exterior-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(1.2rem, 3.2vh, 2.4rem) 1.5rem clamp(1.4rem, 4vh, 2.8rem);
+  transition: opacity 0.65s ease;
+}
+
+.stage-exterior.is-opening .exterior-ui {
+  opacity: 0;
+}
+
+.exterior-top-crest {
+  text-align: center;
+  padding: 0.7rem 1.85rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(22, 11, 5, 0.76) 0%, rgba(22, 11, 5, 0.56) 100%);
+  border: 1px solid rgba(247, 220, 148, 0.35);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.crest-mantra {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  margin-bottom: 0.15rem;
+}
+
+.crest-names {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.crest-names em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-bright);
+  font-size: 0.9em;
+  margin: 0 0.25rem;
+}
+
+.enter-prompt-btn {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.82rem 1.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 148, 0.62);
+  background: linear-gradient(180deg, rgba(36, 19, 8, 0.86) 0%, rgba(20, 10, 4, 0.92) 100%);
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(232, 139, 35, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.enter-prompt-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #fff0be;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 32px rgba(247, 220, 148, 0.48);
+}
+
+.prompt-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(247, 220, 148, 0.75);
+  animation: ringRipple 2s ease-out infinite;
+}
+
+@keyframes ringRipple {
+  0% { box-shadow: 0 0 0 0 rgba(247, 220, 148, 0.8); }
+  75% { box-shadow: 0 0 0 12px rgba(247, 220, 148, 0); }
+  100% { box-shadow: 0 0 0 12px rgba(247, 220, 148, 0); }
+}
+
+/* ==========================================================================
+   STAGE 2 & 3: INNER COURTYARD + SCROLL-SCRUBBED VIDEO
+   ========================================================================== */
+.stage-journey {
+  position: relative;
+  height: 960vh;
+  background: var(--teak-dark);
+}
+
+.journey-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--teak-dark);
+  transform: translateZ(0);
+}
+
+.video-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  will-change: contents;
+  transform: translateZ(0);
+}
+
+/* Live Motion Graphic Courtyard (Frame 1 while not scrolling) */
+.courtyard-live {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 1;
+  will-change: opacity;
+}
+
+.layer-courtyard-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Swinging Brass Temple Bells — exact coordinates from layout_meta.json */
+.temple-bell {
+  position: absolute;
+  z-index: 12;
+  transform-origin: 50% 3%;
+  will-change: transform;
+}
+
+.temple-bell img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.bell-left {
+  left: 11.953%;
+  top: 4.444%;
+  width: 6.797%;
+  height: 30.972%;
+  animation: bellSwingLeft 4.8s ease-in-out infinite;
+}
+
+.bell-right {
+  left: 80.469%;
+  top: 4.444%;
+  width: 6.484%;
+  height: 30.972%;
+  animation: bellSwingRight 5.4s ease-in-out infinite;
+}
+
+@keyframes bellSwingLeft {
+  0%, 100% { transform: rotate(-4.2deg); }
+  50% { transform: rotate(4.2deg); }
+}
+
+@keyframes bellSwingRight {
+  0%, 100% { transform: rotate(3.8deg); }
+  50% { transform: rotate(-3.8deg); }
+}
+
+/* Courtyard Top-Left Leaves Gentle Breeze */
+.layer-courtyard-leaves {
+  position: absolute;
+  left: 14%;
+  top: 0%;
+  width: 20%;
+  height: 24%;
+  object-fit: fill;
+  z-index: 13;
+  transform-origin: 18% 0%;
+  animation: leafRustle 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes leafRustle {
+  0%, 100% { transform: rotate(0deg) skewX(0deg); }
+  35% { transform: rotate(2.1deg) skewX(1.2deg); }
+  70% { transform: rotate(-1.4deg) skewX(-0.8deg); }
+}
+
+/* Scroll Cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.entered .scroll-cue.visible {
+  opacity: 1;
+}
+
+.scroll-cue-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(20, 11, 5, 0.7);
+  padding: 0.38rem 1rem;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 220, 148, 0.32);
+  backdrop-filter: blur(6px);
+}
+
+.scroll-cue-mouse {
+  width: 22px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(247, 220, 148, 0.8);
+  background: rgba(20, 11, 5, 0.45);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-cue-wheel {
+  width: 3px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--gold-bright);
+  animation: scrollWheel 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ==========================================================================
+   KEYFRAME OVERLAYS
+   ========================================================================== */
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* OVERLAY 1: 3D WARANDA NAMES — ADARSH weds SHIVPRIYA (Image 4, ~F45-F48) */
+.overlay-couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waranda-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 950px;
+  transform-style: preserve-3d;
+}
+
+.waranda-name {
+  position: absolute;
+  top: 47%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Left side of the stone courtyard / waranda */
+.waranda-left {
+  left: 7%;
+  width: 31%;
+  transform: translateY(-50%) rotateX(34deg) rotateY(12deg) rotateZ(-3deg);
+}
+
+/* Right side of the stone courtyard / waranda */
+.waranda-right {
+  right: 8.5%;
+  width: 33%;
+  transform: translateY(-50%) rotateX(34deg) rotateY(-12deg) rotateZ(3deg);
+}
+
+.name-3d {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.35vw, 3.45rem);
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  line-height: 1.05;
+  color: #fff3cf;
+  /* Sculpted 3D brass/gold extrusion + sunlit courtyard stone cast shadow */
+  text-shadow:
+    0 1px 0 #e6be6a,
+    0 2px 0 #c9993c,
+    0 3px 0 #a87620,
+    0 4px 0 #8a5c14,
+    0 5px 0 #6b430b,
+    0 7px 10px rgba(15, 7, 2, 0.72),
+    0 16px 26px rgba(10, 4, 1, 0.62),
+    0 0 28px rgba(255, 212, 110, 0.35);
+}
+
+.surname-3d {
+  margin-top: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 1.15vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  color: #f7dc94;
+  text-shadow:
+    0 2px 4px rgba(10, 5, 2, 0.85),
+    0 6px 14px rgba(10, 5, 2, 0.65);
+}
+
+.waranda-weds {
+  position: absolute;
+  left: 50%;
+  top: 29%;
+  transform: translate(-50%, -50%) rotateX(26deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 1.4rem;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(24, 12, 5, 0.66) 0%, rgba(24, 12, 5, 0.15) 100%);
+  backdrop-filter: blur(4px);
+}
+
+.weds-script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 3vw, 2.8rem);
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 2px 0 #8a5c14,
+    0 6px 16px rgba(0, 0, 0, 0.78);
+}
+
+.weds-flourish {
+  color: var(--gold-mid);
+  font-size: 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* OVERLAY 2 & 3: HERITAGE CEREMONY CARDS (Haldi & Engagement) */
+.overlay-haldi {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 8.5% 0 0 8.5%;
+}
+
+.overlay-engagement {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 8.5% 8.5% 0 0;
+}
+
+.ceremony-card {
+  position: relative;
+  width: min(440px, 38vw);
+  min-width: 280px;
+  padding: clamp(1.4rem, 2.4vw, 2.2rem);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(28, 15, 7, 0.84) 0%, rgba(18, 9, 4, 0.90) 100%);
+  border: 1px solid rgba(247, 220, 148, 0.48);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.62),
+    inset 0 0 28px rgba(247, 220, 148, 0.08);
+  color: var(--cream);
+}
+
+.haldi-card {
+  border-color: rgba(245, 195, 72, 0.62);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(232, 139, 35, 0.2),
+    inset 0 0 28px rgba(245, 195, 72, 0.1);
+}
+
+.engagement-card {
+  border-color: rgba(247, 220, 148, 0.58);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(215, 166, 77, 0.2),
+    inset 0 0 28px rgba(247, 220, 148, 0.09);
+}
+
+.card-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--gold-bright);
+  border-style: solid;
+  opacity: 0.75;
+}
+
+.card-corner.tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+.card-corner.tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+.card-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+.card-corner.br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+.ceremony-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.5rem;
+}
+
+.ceremony-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #fff4d2 0%, #e5b75a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ceremony-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.85rem 0 1.1rem;
+  color: var(--gold-mid);
+  font-size: 0.85rem;
+}
+
+.ceremony-divider::before,
+.ceremony-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(247, 220, 148, 0.55), transparent);
+}
+
+.ceremony-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.detail-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 220, 148, 0.76);
+}
+
+.detail-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+  line-height: 1.35;
+  color: var(--cream);
+}
+
+.detail-value small {
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  color: var(--gold-bright);
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   STAGE 4: THANK YOU & FAMILY WISHES FINALE
+   ========================================================================== */
+.stage-finale {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(4.5rem, 9vh, 7.5rem) 1.5rem clamp(4rem, 8vh, 6rem);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232, 139, 35, 0.22) 0%, transparent 65%),
+    radial-gradient(circle at 18% 82%, rgba(168, 50, 38, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(215, 166, 77, 0.14) 0%, transparent 55%),
+    linear-gradient(180deg, #1d1007 0%, #140a04 45%, #1c0e06 100%);
+  border-top: 1px solid rgba(247, 220, 148, 0.28);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finale-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, 90vw);
+  height: 260px;
+  background: radial-gradient(ellipse, rgba(247, 220, 148, 0.25) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.finale-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.finale-mantra {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  margin-bottom: 0.65rem;
+}
+
+.finale-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fff5d6 0%, #e7b95c 58%, #ab7622 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+.finale-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto 1.6rem;
+  max-width: 280px;
+}
+
+.finale-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+}
+
+.finale-ornament em {
+  font-style: normal;
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+}
+
+.finale-message {
+  max-width: 740px;
+  margin: 0 auto 3.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 1.85vw, 1.45rem);
+  line-height: 1.72;
+  color: var(--cream-muted);
+}
+
+.finale-message strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Families Grid */
+.families-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.4rem;
+  text-align: left;
+}
+
+.family-card {
+  position: relative;
+  padding: 2.2rem 2rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(44, 24, 11, 0.72) 0%, rgba(22, 11, 5, 0.85) 100%);
+  border: 1px solid rgba(247, 220, 148, 0.3);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.family-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  padding: 0.3rem 0.85rem;
+  border-radius: 99px;
+  background: rgba(247, 220, 148, 0.1);
+  border: 1px solid rgba(247, 220, 148, 0.28);
+  margin-bottom: 1rem;
+}
+
+.family-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.family-blessing {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: rgba(251, 244, 228, 0.74);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(247, 220, 148, 0.18);
+}
+
+.member-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.member-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(215, 166, 77, 0.55);
+}
+
+.member-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.member-role {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(251, 244, 228, 0.62);
+}
+
+/* Footer */
+.finale-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(247, 220, 148, 0.16);
+}
+
+.finale-signoff {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  color: var(--cream-muted);
+  margin-bottom: 0.4rem;
+}
+
+.finale-couple-mark {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  color: var(--gold-bright);
+  margin-bottom: 1.8rem;
+}
+
+.replay-btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 148, 0.5);
+  background: rgba(247, 220, 148, 0.08);
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(247, 220, 148, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Reveal items */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE TWEAKS
+   ========================================================================== */
+@media (max-width: 820px) {
+  .families-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-nav {
+    right: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .chapter-dot span {
+    display: none;
+  }
+
+  .overlay-haldi {
+    padding: 12% 0 0 6%;
+  }
+
+  .overlay-engagement {
+    padding: 12% 6% 0 0;
+  }
+
+  .ceremony-card {
+    width: min(340px, 84vw);
+  }
+}

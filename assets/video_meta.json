@@ -1,0 +1,48 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 24.0,
+  "raw_total_frames": 360,
+  "step": 1,
+  "frame_count": 360,
+  "keyframes": {
+    "img3": {
+      "frame": 1,
+      "progress": 0.0,
+      "score": 0.9932
+    },
+    "img4": {
+      "frame": 48,
+      "progress": 0.2626,
+      "score": 0.3669,
+      "box_320x180": [
+        0,
+        30,
+        236,
+        117
+      ]
+    },
+    "img5": {
+      "frame": 88,
+      "progress": 0.486,
+      "score": 0.4074,
+      "box_320x180": [
+        54,
+        1,
+        248,
+        163
+      ]
+    },
+    "img6": {
+      "frame": 102,
+      "progress": 0.5642,
+      "score": 0.3425,
+      "box_320x180": [
+        73,
+        14,
+        243,
+        156
+      ]
+    }
+  }
+}

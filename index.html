@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adarsh weds Shivpriya — Shubh Vivah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231a0f08'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f7dc94' font-family='serif' font-size='32'>✦</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="locked">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-emblem">
+        <span class="emblem-ornament">✦</span>
+        <span class="emblem-monogram">A &amp; S</span>
+        <span class="emblem-ornament">✦</span>
+      </div>
+      <p class="preloader-subtitle">Shubh Vivah • Adarsh &amp; Shivpriya</p>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+      <p id="preloader-status" class="preloader-status">Preparing the Wada Courtyard…</p>
+    </div>
+  </div>
+
+  <!-- TOP PROGRESS BAR (Visible after entering courtyard) -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- CHAPTER DOTS (Visible after entering courtyard) -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Invitation Chapters">
+    <button class="chapter-dot active" data-target="0" title="Courtyard"><span>Courtyard</span></button>
+    <button class="chapter-dot" data-target="0.22" title="Adarsh & Shivpriya"><span>The Couple</span></button>
+    <button class="chapter-dot" data-target="0.415" title="Haldi Ceremony"><span>Haldi</span></button>
+    <button class="chapter-dot" data-target="0.655" title="Engagement Ceremony"><span>Engagement</span></button>
+    <button class="chapter-dot" data-target="1.05" title="Thank You & Families"><span>Blessings</span></button>
+  </nav>
+
+  <!-- =========================================================
+       STAGE 1: OPENING WADA EXTERIOR MOTION GRAPHIC
+       ========================================================= -->
+  <section id="stage-exterior" class="stage-exterior" aria-label="Wada Entrance">
+    <div id="exterior-camera" class="exterior-camera">
+      <div class="scene-frame exterior-frame">
+
+        <!-- Inner courtyard peeking behind the chroma-keyed doorway -->
+        <img
+          src="assets/processed/courtyard_nobells.webp"
+          alt="Inner Courtyard Preview"
+          class="layer-courtyard-peek"
+        />
+
+        <!-- Independent 3D Wooden Doors inside doorway cutout -->
+        <div id="doorway-portal" class="doorway-portal" role="button" tabindex="0" aria-label="Click to open the Wada doors and enter">
+          <div class="door-wing door-left-wing" id="door-left">
+            <img src="assets/processed/door_left.png" alt="Left Carved Wooden Door" draggable="false" />
+            <div class="door-knocker-glow"></div>
+          </div>
+          <div class="door-wing door-right-wing" id="door-right">
+            <img src="assets/processed/door_right.png" alt="Right Carved Wooden Door" draggable="false" />
+            <div class="door-knocker-glow"></div>
+          </div>
+          <div class="door-seam-shadow"></div>
+        </div>
+
+        <!-- Chroma-keyed Wada Exterior Facade (overlaps door edges cleanly) -->
+        <img
+          src="assets/processed/facade.png"
+          alt="Traditional Wada Exterior"
+          class="layer-facade"
+          draggable="false"
+        />
+
+        <!-- Animated Swaying Top-Left Tree Branches -->
+        <img
+          src="assets/processed/ext_tree.png"
+          alt=""
+          aria-hidden="true"
+          class="layer-ext-tree"
+          draggable="false"
+        />
+
+        <!-- Subtle Dappled Sunlight & Breeze Shimmer -->
+        <div class="dappled-light exterior-light" aria-hidden="true"></div>
+
+        <!-- Animated Burning Diyas (Left & Right Brass Samais) -->
+        <div class="diya-flame-anchor ext-diya-left" aria-hidden="true">
+          <div class="diya-halo"></div>
+          <div class="diya-flame">
+            <span class="flame-outer"></span>
+            <span class="flame-inner"></span>
+            <span class="flame-core"></span>
+          </div>
+        </div>
+
+        <div class="diya-flame-anchor ext-diya-right" aria-hidden="true">
+          <div class="diya-halo"></div>
+          <div class="diya-flame flame-delay">
+            <span class="flame-outer"></span>
+            <span class="flame-inner"></span>
+            <span class="flame-core"></span>
+          </div>
+        </div>
+
+        <!-- Floating Warm Sunlight Motes -->
+        <canvas id="exterior-particles" class="particle-canvas" aria-hidden="true"></canvas>
+
+      </div>
+    </div>
+
+    <!-- Elegant Title & Door Click Prompt Overlay -->
+    <div id="exterior-ui" class="exterior-ui">
+      <div class="exterior-top-crest">
+        <span class="crest-mantra">॥ श्री गणेशाय नमः ॥</span>
+        <h1 class="crest-names">Adarsh <em>weds</em> Shivpriya</h1>
+      </div>
+
+      <button id="enter-prompt-btn" class="enter-prompt-btn" type="button">
+        <span class="prompt-ring"></span>
+        <span class="prompt-text">Tap the Doors to Enter</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2 & 3: INNER COURTYARD MOTION GRAPHIC + SCROLL VIDEO
+       ========================================================= -->
+  <section id="stage-journey" class="stage-journey" aria-label="Courtyard Wedding Journey">
+    <div class="journey-sticky">
+      <div class="scene-frame journey-frame">
+
+        <!-- Scroll-Scrubbed 180-Frame Video Canvas -->
+        <canvas id="video-canvas" class="video-canvas" width="1280" height="720"></canvas>
+
+        <!-- Live Motion Graphic Courtyard Layer (Active at Scroll Top / Frame 1) -->
+        <div id="courtyard-live" class="courtyard-live">
+          <img
+            src="assets/processed/courtyard_nobells.webp"
+            alt="Wada Inner Courtyard"
+            class="layer-courtyard-base"
+            draggable="false"
+          />
+
+          <!-- Swinging Left & Right Brass Temple Bells -->
+          <div class="temple-bell bell-left" aria-hidden="true">
+            <img src="assets/processed/bell_left.png" alt="" draggable="false" />
+          </div>
+          <div class="temple-bell bell-right" aria-hidden="true">
+            <img src="assets/processed/bell_right.png" alt="" draggable="false" />
+          </div>
+
+          <!-- Gently Swaying Top-Left Courtyard Leaves -->
+          <img
+            src="assets/processed/courtyard_leaves.png"
+            alt=""
+            aria-hidden="true"
+            class="layer-courtyard-leaves"
+            draggable="false"
+          />
+
+          <!-- Dappled Courtyard Breeze Light -->
+          <div class="dappled-light courtyard-light" aria-hidden="true"></div>
+
+          <!-- Animated Diyas in the Courtyard -->
+          <div class="diya-flame-anchor ct-diya-tulsi-l" aria-hidden="true">
+            <div class="diya-halo small"></div>
+            <div class="diya-flame small">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+          <div class="diya-flame-anchor ct-diya-tulsi-r" aria-hidden="true">
+            <div class="diya-halo small"></div>
+            <div class="diya-flame small flame-delay">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+          <div class="diya-flame-anchor ct-diya-samai-l" aria-hidden="true">
+            <div class="diya-halo small"></div>
+            <div class="diya-flame small flame-delay-2">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+          <div class="diya-flame-anchor ct-diya-samai-r" aria-hidden="true">
+            <div class="diya-halo small"></div>
+            <div class="diya-flame small">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+          <div class="diya-flame-anchor ct-diya-niche-l" aria-hidden="true">
+            <div class="diya-halo tiny"></div>
+            <div class="diya-flame tiny flame-delay">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+          <div class="diya-flame-anchor ct-diya-niche-r" aria-hidden="true">
+            <div class="diya-halo tiny"></div>
+            <div class="diya-flame tiny flame-delay-2">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+              <span class="flame-core"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambient Floating Petals & Golden Motes over the Video -->
+        <canvas id="journey-particles" class="particle-canvas" aria-hidden="true"></canvas>
+
+        <!-- KEYFRAME OVERLAY 1: 3D Waranda Names (Image 4, Frames ~34-55) -->
+        <div id="overlay-couple" class="scene-overlay overlay-couple" aria-hidden="true">
+          <div class="waranda-3d-stage">
+            <div class="waranda-name waranda-left">
+              <span class="name-3d" data-text="ADARSH">ADARSH</span>
+              <span class="surname-3d">NAYAK</span>
+            </div>
+            <div class="waranda-weds">
+              <span class="weds-flourish">✦</span>
+              <span class="weds-script">weds</span>
+              <span class="weds-flourish">✦</span>
+            </div>
+            <div class="waranda-name waranda-right">
+              <span class="name-3d" data-text="SHIVPRIYA">SHIVPRIYA</span>
+              <span class="surname-3d">DESHMUKH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEYFRAME OVERLAY 2: Haldi Ceremony (Image 5, Frames ~60-88) -->
+        <div id="overlay-haldi" class="scene-overlay overlay-haldi" aria-hidden="true">
+          <article class="ceremony-card haldi-card">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+            <span class="ceremony-tag">Auspicious Ritual • Turmeric Blessings</span>
+            <h2 class="ceremony-title">Haldi Ceremony</h2>
+            <div class="ceremony-divider"><span>❖</span></div>
+            <div class="ceremony-details">
+              <div class="detail-row">
+                <span class="detail-label">Date</span>
+                <span class="detail-value">Thursday, 21st January 2027</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Muhuratam</span>
+                <span class="detail-value">10:15 AM – 12:30 PM <small>(Abhijit Muhurat)</small></span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Venue</span>
+                <span class="detail-value">Suryavanshi Heritage Wada Angan,<br />Lane 4, Prabhat Road, Deccan Gymkhana, Pune – 411004</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- KEYFRAME OVERLAY 3: Engagement Ceremony (Image 6, Frames ~102-128) -->
+        <div id="overlay-engagement" class="scene-overlay overlay-engagement" aria-hidden="true">
+          <article class="ceremony-card engagement-card">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+            <span class="ceremony-tag">Sakharpuda • Ring Exchange</span>
+            <h2 class="ceremony-title">Engagement Ceremony</h2>
+            <div class="ceremony-divider"><span>❖</span></div>
+            <div class="ceremony-details">
+              <div class="detail-row">
+                <span class="detail-label">Date</span>
+                <span class="detail-value">Friday, 22nd January 2027</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Muhuratam</span>
+                <span class="detail-value">6:30 PM – 8:45 PM <small>(Godhuli Muhurat)</small></span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Venue</span>
+                <span class="detail-value">Rajwada Royal Darbar Hall,<br />Peshwa Palace Grounds, Koregaon Park, Pune – 411001</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Scroll Down Prompt (Visible at Frame 1 before scrolling) -->
+      <div id="scroll-cue" class="scroll-cue">
+        <span class="scroll-cue-text">Scroll to Walk Through the Wada</span>
+        <div class="scroll-cue-mouse">
+          <span class="scroll-cue-wheel"></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: THANK YOU & FAMILY WISHES FINALE
+       ========================================================= -->
+  <section id="stage-finale" class="stage-finale" aria-label="Thank You and Family Wishes">
+    <div class="finale-glow" aria-hidden="true"></div>
+    <div class="finale-container">
+
+      <div class="finale-header reveal-item">
+        <p class="finale-mantra">॥ शुभं भवतु ॥</p>
+        <h2 class="finale-title">Thank You</h2>
+        <div class="finale-ornament">
+          <span></span><em>✦</em><span></span>
+        </div>
+        <p class="finale-message">
+          Your presence, love, and heartfelt blessings are the greatest gifts we could ever ask for
+          as <strong>Adarsh Nayak</strong> and <strong>Shivpriya Deshmukh</strong> begin their sacred
+          journey together. Thank you for celebrating every cherished moment with us and making our
+          wedding truly unforgettable.
+        </p>
+      </div>
+
+      <div class="families-grid">
+        <!-- Groom's Family -->
+        <div class="family-card reveal-item">
+          <span class="family-badge">Groom's Family</span>
+          <h3 class="family-heading">With Warmest Wishes from<br />The Nayak Family</h3>
+          <p class="family-blessing">
+            “May this sacred union bring endless joy, harmony, and prosperity to both our homes.”
+          </p>
+          <ul class="member-list">
+            <li>
+              <span class="member-name">Shri Rajeshwar Nayak</span>
+              <span class="member-role">Father of the Groom</span>
+            </li>
+            <li>
+              <span class="member-name">Smt. Sunanda Nayak</span>
+              <span class="member-role">Mother of the Groom</span>
+            </li>
+            <li>
+              <span class="member-name">Siddharth Nayak</span>
+              <span class="member-role">Brother of the Groom</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bride's Family -->
+        <div class="family-card reveal-item">
+          <span class="family-badge">Bride's Family</span>
+          <h3 class="family-heading">With Heartfelt Blessings from<br />The Deshmukh Family</h3>
+          <p class="family-blessing">
+            “We welcome you with folded hands and grateful hearts to shower your blessings upon our children.”
+          </p>
+          <ul class="member-list">
+            <li>
+              <span class="member-name">Shri Pradeep Deshmukh</span>
+              <span class="member-role">Father of the Bride</span>
+            </li>
+            <li>
+              <span class="member-name">Smt. Madhuri Deshmukh</span>
+              <span class="member-role">Mother of the Bride</span>
+            </li>
+            <li>
+              <span class="member-name">Rohan Deshmukh</span>
+              <span class="member-role">Brother of the Bride</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="finale-footer reveal-item">
+        <p class="finale-signoff">Awaiting the honor of your gracious presence</p>
+        <p class="finale-couple-mark">Adarsh &amp; Shivpriya • January 2027</p>
+        <button id="replay-btn" class="replay-btn" type="button">
+          ↻ Replay Wada Entrance
+        </button>
+      </footer>
+
+    </div>
+  </section>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

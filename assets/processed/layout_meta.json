@@ -1,0 +1,30 @@
+{
+  "facade": {
+    "width": 1674,
+    "height": 940
+  },
+  "doorway": {
+    "left_pct": 40.681,
+    "top_pct": 42.766,
+    "width_pct": 18.22,
+    "height_pct": 39.149
+  },
+  "bell_left": {
+    "left_pct": 11.953,
+    "top_pct": 4.444,
+    "width_pct": 6.797,
+    "height_pct": 30.972
+  },
+  "bell_right": {
+    "left_pct": 80.469,
+    "top_pct": 4.444,
+    "width_pct": 6.484,
+    "height_pct": 30.972
+  },
+  "courtyard_leaves": {
+    "left_pct": 14.0,
+    "top_pct": 0.0,
+    "width_pct": 20.0,
+    "height_pct": 24.0
+  }
+}
