@@ -234,8 +234,9 @@ body.entered .chapter-nav {
   inset: 0;
   z-index: 500;
   overflow: hidden;
-  background: var(--teak-dark);
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  /* Transparent so the chroma-keyed doorway looks straight through to the REAL live courtyard! */
+  background: transparent;
+  pointer-events: auto;
 }
 
 .stage-exterior.is-hidden {
@@ -249,29 +250,32 @@ body.entered .chapter-nav {
   inset: 0;
   width: 100%;
   height: 100%;
-  will-change: transform, filter;
-  transform-origin: 50% 62%;
-  transition: transform 2.2s cubic-bezier(0.4, 0.02, 0.22, 1), opacity 1.1s ease 1.15s;
+  pointer-events: auto;
 }
 
-.stage-exterior.is-zooming .exterior-camera {
-  transform: scale(5.6);
-  opacity: 0;
+.exterior-frame {
+  /* Exact center of the chroma-keyed doorway cutout */
+  transform-origin: 49.79% 62.34%;
+  will-change: transform, opacity;
+  transform: translate3d(-50%, -50%, 0) scale(1);
 }
 
-.layer-courtyard-peek {
+/* Soft natural interior shade right behind the doorway before stepping inside */
+.doorway-depth-veil {
   position: absolute;
-  left: 39%;
-  top: 41%;
-  width: 22%;
-  height: 43%;
-  object-fit: cover;
-  filter: brightness(0.88) contrast(1.04);
-  transition: filter 1.2s ease, transform 2.2s ease;
-}
-
-.stage-exterior.is-opening .layer-courtyard-peek {
-  filter: brightness(1.05) contrast(1.02);
+  left: 40.4%;
+  top: 42.4%;
+  width: 18.8%;
+  height: 39.8%;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(16, 8, 3, 0.28) 0%,
+    rgba(12, 6, 2, 0.58) 100%
+  );
+  opacity: 0.48;
+  will-change: opacity;
 }
 
 /* Doorway Portal — exact chroma-keyed coordinates from layout_meta.json */
@@ -281,7 +285,7 @@ body.entered .chapter-nav {
   top: 42.55%;
   width: 18.48%;
   height: 39.55%;
-  perspective: 1100px;
+  perspective: 1200px;
   transform-style: preserve-3d;
   cursor: pointer;
   z-index: 5;
@@ -294,8 +298,12 @@ body.entered .chapter-nav {
   width: 50.4%;
   height: 100%;
   transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 1.45s cubic-bezier(0.22, 0.78, 0.22, 1), filter 1.2s ease;
+  will-change: transform, filter;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stage-exterior.is-opening .door-wing {
+  transition: none;
 }
 
 .door-wing img {
@@ -317,23 +325,12 @@ body.entered .chapter-nav {
 }
 
 /* Subtle hover invitation on closed doors */
-.doorway-portal:hover .door-left-wing {
+.stage-exterior:not(.is-opening) .doorway-portal:hover .door-left-wing {
   transform: rotateY(-7deg);
 }
 
-.doorway-portal:hover .door-right-wing {
+.stage-exterior:not(.is-opening) .doorway-portal:hover .door-right-wing {
   transform: rotateY(7deg);
-}
-
-/* Doors swing open independently! */
-.stage-exterior.is-opening .door-left-wing {
-  transform: rotateY(-108deg);
-  filter: brightness(0.72);
-}
-
-.stage-exterior.is-opening .door-right-wing {
-  transform: rotateY(108deg);
-  filter: brightness(0.72);
 }
 
 .door-seam-shadow {
@@ -716,6 +713,16 @@ body.entered .chapter-nav {
   overflow: hidden;
   background: var(--teak-dark);
   transform: translateZ(0);
+}
+
+.journey-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 52%;
+  will-change: transform, filter;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .video-canvas {

@@ -10,10 +10,15 @@
   const preloaderStatus = document.getElementById('preloader-status');
 
   const stageExterior = document.getElementById('stage-exterior');
+  const exteriorFrame = document.getElementById('exterior-frame');
   const doorwayPortal = document.getElementById('doorway-portal');
+  const doorLeft = document.getElementById('door-left');
+  const doorRight = document.getElementById('door-right');
+  const doorwayDepthVeil = document.getElementById('doorway-depth-veil');
   const enterPromptBtn = document.getElementById('enter-prompt-btn');
 
   const stageJourney = document.getElementById('stage-journey');
+  const journeyCamera = document.getElementById('journey-camera');
   const videoCanvas = document.getElementById('video-canvas');
   const ctx =
     videoCanvas.getContext('2d', { alpha: false, desynchronized: true }) ||
@@ -174,67 +179,296 @@
   }
 
   // =========================================================================
-  // 2. GENTLE SYNTHESIZED TEMPLE BELL CHIME (WEB AUDIO API)
+  // 2. ROYAL CARVED WOODEN DOOR OPENING SOUND (WEB AUDIO API)
+  //    Heavy antique latch release + deep teak-wood swing + slow hinge creak
+  //    with warm Wada stone-courtyard reverb
   // =========================================================================
-  function playTempleBellChime() {
+  function createCourtyardReverb(ac, seconds = 1.5, decay = 2.6) {
+    const rate = ac.sampleRate;
+    const length = Math.floor(rate * seconds);
+    const impulse = ac.createBuffer(2, length, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      let prev = 0;
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+        const env = Math.pow(1 - t, decay);
+        // Low-passed warm stone reflection noise
+        const white = Math.random() * 2 - 1;
+        prev = prev * 0.72 + white * 0.28;
+        data[i] = prev * env * 0.6;
+      }
+    }
+    const convolver = ac.createConvolver();
+    convolver.buffer = impulse;
+    return convolver;
+  }
+
+  function playRoyalDoorSound() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ac = new AudioCtx();
+      if (ac.state === 'suspended') ac.resume();
+
       const now = ac.currentTime;
+      const master = ac.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.connect(ac.destination);
 
-      const partials = [
-        { freq: 528, gain: 0.14, dur: 2.6 },
-        { freq: 1056, gain: 0.07, dur: 1.9 },
-        { freq: 1588, gain: 0.035, dur: 1.3 },
-        { freq: 2110, gain: 0.018, dur: 0.85 },
-      ];
+      const reverb = createCourtyardReverb(ac, 1.55, 2.5);
+      const wetGain = ac.createGain();
+      wetGain.gain.setValueAtTime(0.42, now);
+      reverb.connect(wetGain);
+      wetGain.connect(master);
 
-      partials.forEach((p) => {
-        const osc = ac.createOscillator();
-        const g = ac.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(p.freq, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(p.gain, now + 0.018);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
-        osc.connect(g);
-        g.connect(ac.destination);
-        osc.start(now);
-        osc.stop(now + p.dur + 0.05);
+      const connectBoth = (node) => {
+        node.connect(master);
+        node.connect(reverb);
+      };
+
+      // A) Antique brass latch unbolting (0.00s - 0.20s)
+      const latchThud = ac.createOscillator();
+      const latchGain = ac.createGain();
+      latchThud.type = 'triangle';
+      latchThud.frequency.setValueAtTime(98, now);
+      latchThud.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+      latchGain.gain.setValueAtTime(0.001, now);
+      latchGain.gain.linearRampToValueAtTime(0.28, now + 0.012);
+      latchGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      latchThud.connect(latchGain);
+      connectBoth(latchGain);
+      latchThud.start(now);
+      latchThud.stop(now + 0.2);
+
+      // Subtle warm brass ring of door handle
+      [412, 745].forEach((freq, idx) => {
+        const ring = ac.createOscillator();
+        const rg = ac.createGain();
+        ring.type = 'sine';
+        ring.frequency.setValueAtTime(freq, now + 0.015);
+        rg.gain.setValueAtTime(0.0001, now + 0.015);
+        rg.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.028, now + 0.028);
+        rg.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+        ring.connect(rg);
+        connectBoth(rg);
+        ring.start(now + 0.015);
+        ring.stop(now + 0.36);
       });
+
+      // B) Deep heavy royal teak-wood door movement rumble (0.08s - 2.35s)
+      const noiseLen = Math.floor(ac.sampleRate * 2.5);
+      const noiseBuf = ac.createBuffer(1, noiseLen, ac.sampleRate);
+      const nd = noiseBuf.getChannelData(0);
+      let brown = 0;
+      for (let i = 0; i < noiseLen; i++) {
+        const white = Math.random() * 2 - 1;
+        brown = (brown + 0.035 * white) / 1.035;
+        nd[i] = brown * 3.2;
+      }
+
+      const rumbleSrc = ac.createBufferSource();
+      rumbleSrc.buffer = noiseBuf;
+
+      const woodLP = ac.createBiquadFilter();
+      woodLP.type = 'lowpass';
+      woodLP.frequency.setValueAtTime(165, now + 0.08);
+      woodLP.frequency.linearRampToValueAtTime(220, now + 0.95);
+      woodLP.frequency.linearRampToValueAtTime(125, now + 2.25);
+
+      const woodBody = ac.createBiquadFilter();
+      woodBody.type = 'bandpass';
+      woodBody.frequency.setValueAtTime(92, now + 0.08);
+      woodBody.Q.setValueAtTime(2.2, now + 0.08);
+
+      const rumbleGain = ac.createGain();
+      rumbleGain.gain.setValueAtTime(0.0001, now + 0.06);
+      rumbleGain.gain.linearRampToValueAtTime(0.42, now + 0.45);
+      rumbleGain.gain.setValueAtTime(0.38, now + 1.35);
+      rumbleGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.38);
+
+      rumbleSrc.connect(woodLP);
+      woodLP.connect(rumbleGain);
+      rumbleSrc.connect(woodBody);
+      woodBody.connect(rumbleGain);
+      connectBoth(rumbleGain);
+      rumbleSrc.start(now + 0.06);
+      rumbleSrc.stop(now + 2.45);
+
+      // C) Slow organic antique iron-hinge wooden creak (0.14s - 2.10s)
+      // Stick-slip frequency modulation gives authentic slow palace-door character
+      const creakOsc = ac.createOscillator();
+      creakOsc.type = 'sawtooth';
+      creakOsc.frequency.setValueAtTime(128, now + 0.14);
+      creakOsc.frequency.linearRampToValueAtTime(178, now + 0.65);
+      creakOsc.frequency.linearRampToValueAtTime(152, now + 1.2);
+      creakOsc.frequency.linearRampToValueAtTime(192, now + 1.65);
+      creakOsc.frequency.linearRampToValueAtTime(118, now + 2.12);
+
+      // Subtle stick-slip grain LFO modulating hinge pitch
+      const grainLfo = ac.createOscillator();
+      const grainDepth = ac.createGain();
+      grainLfo.type = 'sine';
+      grainLfo.frequency.setValueAtTime(14, now + 0.14);
+      grainLfo.frequency.linearRampToValueAtTime(9.5, now + 1.3);
+      grainLfo.frequency.linearRampToValueAtTime(6.5, now + 2.1);
+      grainDepth.gain.setValueAtTime(14, now + 0.14);
+      grainDepth.gain.linearRampToValueAtTime(9, now + 2.1);
+      grainLfo.connect(grainDepth);
+      grainDepth.connect(creakOsc.frequency);
+
+      // Warm wooden resonator filter (keeps creak rich & mellow, never harsh)
+      const creakBP = ac.createBiquadFilter();
+      creakBP.type = 'bandpass';
+      creakBP.frequency.setValueAtTime(320, now + 0.14);
+      creakBP.frequency.linearRampToValueAtTime(420, now + 1.0);
+      creakBP.frequency.linearRampToValueAtTime(260, now + 2.1);
+      creakBP.Q.setValueAtTime(3.6, now + 0.14);
+
+      const creakLP = ac.createBiquadFilter();
+      creakLP.type = 'lowpass';
+      creakLP.frequency.setValueAtTime(760, now + 0.14);
+
+      const creakGain = ac.createGain();
+      creakGain.gain.setValueAtTime(0.0001, now + 0.14);
+      creakGain.gain.linearRampToValueAtTime(0.085, now + 0.42);
+      creakGain.gain.linearRampToValueAtTime(0.045, now + 0.92);
+      creakGain.gain.linearRampToValueAtTime(0.075, now + 1.48);
+      creakGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.14);
+
+      creakOsc.connect(creakBP);
+      creakBP.connect(creakLP);
+      creakLP.connect(creakGain);
+      connectBoth(creakGain);
+
+      creakOsc.start(now + 0.14);
+      grainLfo.start(now + 0.14);
+      creakOsc.stop(now + 2.18);
+      grainLfo.stop(now + 2.18);
+
+      // D) Soft heavy wooden settle as doors finish swinging wide (~2.02s)
+      const settleOsc = ac.createOscillator();
+      const settleGain = ac.createGain();
+      settleOsc.type = 'sine';
+      settleOsc.frequency.setValueAtTime(66, now + 2.02);
+      settleOsc.frequency.exponentialRampToValueAtTime(34, now + 2.26);
+      settleGain.gain.setValueAtTime(0.0001, now + 2.02);
+      settleGain.gain.linearRampToValueAtTime(0.14, now + 2.05);
+      settleGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+      settleOsc.connect(settleGain);
+      connectBoth(settleGain);
+      settleOsc.start(now + 2.02);
+      settleOsc.stop(now + 2.35);
     } catch (_) {
-      // Ignore if audio blocked
+      // Ignore if audio is blocked by browser policy
     }
   }
 
   // =========================================================================
-  // 3. DOOR CLICK -> CINEMATIC OPENING & CAMERA ZOOM INTO COURTYARD
+  // 3. ONE-TAKE CINEMATIC DOOR OPENING & CONNECTED COURTYARD DOLLY ZOOM
+  //    Zero cut, zero duplicate image — real live courtyard sits directly behind
+  //    the chroma-keyed doors and glides through a slight cinematic closeup!
   // =========================================================================
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeInOutQuart = (t) =>
+    t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+  function applyClosedState() {
+    exteriorFrame.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+    exteriorFrame.style.opacity = '1';
+    doorLeft.style.transform = '';
+    doorRight.style.transform = '';
+    doorLeft.style.filter = '';
+    doorRight.style.filter = '';
+    doorwayDepthVeil.style.opacity = '0.48';
+    // Real courtyard waits right behind the doors in subtle interior shade & framing
+    journeyCamera.style.transform = 'translate3d(0, 0, 0) scale(1.06)';
+    journeyCamera.style.filter = 'brightness(0.84)';
+  }
+
+  applyClosedState();
+
   function triggerDoorEntrance() {
     if (isTransitioning || hasEntered) return;
     isTransitioning = true;
 
-    playTempleBellChime();
+    playRoyalDoorSound();
     stageExterior.classList.add('is-opening');
 
-    setTimeout(() => {
-      stageExterior.classList.add('is-zooming');
-    }, 520);
+    const startTime = performance.now();
+    const TOTAL_DURATION = 4.05; // seconds for complete unbroken cinema move
 
-    setTimeout(() => {
-      hasEntered = true;
-      isTransitioning = false;
-      stageExterior.classList.add('is-hidden');
-      document.body.classList.remove('locked');
-      document.body.classList.add('entered');
-      scrollCue.classList.add('visible');
-      window.scrollTo(0, 0);
-      targetScrollY = 0;
-      currentScrollY = 0;
-      wheelActive = false;
-      syncProgressFromScroll(0);
-    }, 2350);
+    function stepEntrance(now) {
+      const elapsed = (now - startTime) * 0.001;
+
+      // 1) Slow royal carved doors swing open (0.04s -> 2.15s)
+      const doorP = easeInOutCubic(clamp01((elapsed - 0.04) / 2.11));
+      const angle = doorP * 112;
+      const doorShade = (1 - 0.28 * doorP).toFixed(3);
+      doorLeft.style.transform = `rotateY(${(-angle).toFixed(2)}deg)`;
+      doorRight.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
+      doorLeft.style.filter = `brightness(${doorShade})`;
+      doorRight.style.filter = `brightness(${doorShade})`;
+
+      // Threshold interior shadow lifts as sunlight pours through the opening doors
+      const veilOpacity = 0.48 * (1 - easeOutCubic(clamp01(elapsed / 1.85)));
+      doorwayDepthVeil.style.opacity = veilOpacity.toFixed(3);
+
+      // 2) Optical exponential dolly zoom straight through the open doorway (0.72s -> 3.08s)
+      // Exponential scaling matches real physical camera motion toward a doorway!
+      const zoomRaw = clamp01((elapsed - 0.72) / 2.36);
+      const zoomP = easeInOutQuart(zoomRaw);
+      const extScale = Math.pow(6.35, zoomP);
+      exteriorFrame.style.transform = `translate3d(-50%, -50%, 0) scale(${extScale.toFixed(4)})`;
+
+      // Softly dissolve remaining outer wooden frame ONLY after doorway fills the viewport
+      const edgeFade = clamp01((zoomRaw - 0.76) / 0.24);
+      const extOpacity = 1 - edgeFade * edgeFade * (3 - 2 * edgeFade);
+      exteriorFrame.style.opacity = extOpacity.toFixed(3);
+
+      // 3) Real live inner courtyard glides smoothly into a slight cinematic closeup
+      //    (1.06 -> 1.15 as we cross the threshold), then settles gracefully to 1.00!
+      let ctScale;
+      if (elapsed <= 2.68) {
+        const pushP = easeInOutSine(clamp01((elapsed - 0.65) / 2.03));
+        ctScale = 1.06 + 0.09 * pushP; // slight cinematic closeup to 1.15x
+      } else {
+        const settleP = easeInOutSine(clamp01((elapsed - 2.68) / (TOTAL_DURATION - 2.68)));
+        ctScale = 1.15 - 0.15 * settleP; // gently breathes back to full 1.00x courtyard
+      }
+
+      const brightP = easeOutCubic(clamp01((elapsed - 0.35) / 1.95));
+      const ctBright = 0.84 + 0.16 * brightP;
+
+      journeyCamera.style.transform = `translate3d(0, 0, 0) scale(${ctScale.toFixed(4)})`;
+      journeyCamera.style.filter =
+        ctBright >= 0.999 ? 'none' : `brightness(${ctBright.toFixed(3)})`;
+
+      if (elapsed < TOTAL_DURATION) {
+        requestAnimationFrame(stepEntrance);
+      } else {
+        // Land cleanly in full resting second scene — zero edit, zero jump!
+        journeyCamera.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        journeyCamera.style.filter = 'none';
+        hasEntered = true;
+        isTransitioning = false;
+        stageExterior.classList.add('is-hidden');
+        document.body.classList.remove('locked');
+        document.body.classList.add('entered');
+        scrollCue.classList.add('visible');
+        window.scrollTo(0, 0);
+        targetScrollY = 0;
+        currentScrollY = 0;
+        wheelActive = false;
+        syncProgressFromScroll(0);
+      }
+    }
+
+    requestAnimationFrame(stepEntrance);
   }
 
   doorwayPortal.addEventListener('click', triggerDoorEntrance);
@@ -261,7 +495,8 @@
     courtyardLive.style.visibility = 'visible';
     document.body.classList.remove('entered');
     document.body.classList.add('locked');
-    stageExterior.classList.remove('is-hidden', 'is-zooming', 'is-opening');
+    stageExterior.classList.remove('is-hidden', 'is-opening');
+    applyClosedState();
   });
 
   // =========================================================================
@@ -517,7 +752,7 @@
   // =========================================================================
   // 7. AMBIENT FLOATING SUNLIGHT MOTES PARTICLE SYSTEM
   // =========================================================================
-  function createParticleSystem(canvasId, count) {
+  function createParticleSystem(canvasId, count, isActiveFn) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const pctx = canvas.getContext('2d');
@@ -541,6 +776,10 @@
     }));
 
     function tick(t) {
+      if (isActiveFn && !isActiveFn()) {
+        requestAnimationFrame(tick);
+        return;
+      }
       pctx.clearRect(0, 0, canvas.width, canvas.height);
       const time = t * 0.001;
 
@@ -590,7 +829,7 @@
 
   // Boot
   preloadAssets();
-  createParticleSystem('exterior-particles', 34);
-  createParticleSystem('journey-particles', 26);
+  createParticleSystem('exterior-particles', 34, () => !hasEntered && !isTransitioning);
+  createParticleSystem('journey-particles', 26, () => hasEntered);
   requestAnimationFrame(renderLoop);
 })();
