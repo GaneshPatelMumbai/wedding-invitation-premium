@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>विवेक आणि स्नेहल — शुभविवाह निमंत्रण | Template 3</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23592c7a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f7dff9' font-size='34'>🪷</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="t3-preloader" class="t3-preloader">
+    <div class="t3-preloader-card">
+      <div class="t3-preloader-lotus">✦ 🪷 ✦</div>
+      <p class="t3-preloader-mantra">॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="t3-preloader-names">विवेक <span>व</span> स्नेहल</h1>
+      <div class="t3-preloader-track">
+        <div id="t3-preloader-bar" class="t3-preloader-fill"></div>
+      </div>
+      <p id="t3-preloader-label" class="t3-preloader-label">पुष्पसजावट तयार होत आहे…</p>
+    </div>
+  </div>
+
+  <!-- TOP SUBTLE PROGRESS RIBBON -->
+  <div id="t3-progress-ribbon" class="t3-progress-ribbon" aria-hidden="true"></div>
+
+  <!-- FLOATING TOP CONTROLS (Customize Studio + Guest View) -->
+  <header class="t3-top-controls" id="t3-top-controls">
+    <div class="t3-scene-pill" id="t3-scene-pill">
+      <span class="t3-pill-dot"></span>
+      <span id="t3-scene-pill-text">श्री गणेश वंदना</span>
+    </div>
+    <div class="t3-control-actions">
+      <button id="t3-btn-customize" class="t3-pill-btn" type="button" title="निमंत्रण संपादित करा">
+        ✨ संपादन करा
+      </button>
+    </div>
+  </header>
+
+  <!-- RIGHT VERTICAL CHAPTER DOTS -->
+  <nav id="t3-chapter-rail" class="t3-chapter-rail" aria-label="विभाग नेव्हिगेशन"></nav>
+
+  <!-- =======================================================================
+       FIXED SINGLE-STAGE CINEMATIC FLORAL MOTION-GRAPHICS CANVAS
+       Everything happens on ONE pinned stage — no jarring page scroll!
+       ======================================================================= -->
+  <main id="t3-stage" class="t3-stage" aria-live="polite">
+
+    <!-- Dynamic Ambient Watercolor Tint Layer (shifts subtly per ceremony: lilac, blush, haldi-gold, royal violet) -->
+    <div id="t3-ambient-tint" class="t3-ambient-tint" aria-hidden="true"></div>
+    <div class="t3-paper-grain" aria-hidden="true"></div>
+
+    <!-- Subtle Ambient Golden Shimmer Particles -->
+    <canvas id="t3-sparkle-canvas" class="t3-sparkle-canvas" aria-hidden="true"></canvas>
+
+    <!-- LAYER 1: Corner Lavender & Gold Filigree Frame -->
+    <img
+      id="asset-corner-frame"
+      class="t3-asset t3-corner-frame"
+      src="assets/sprites/corner_frame.webp"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    />
+
+    <!-- LAYER 2: 3-LAYER CONCENTRIC ROTATING LOTUS CHAKRA + PORTRAIT HUB -->
+    <div id="chakra-hub" class="t3-chakra-hub" aria-hidden="true">
+      <img
+        id="asset-mandala-lineart"
+        class="t3-chakra-ring t3-ring-lineart"
+        src="assets/sprites/mandala_lineart.webp"
+        alt=""
+        draggable="false"
+      />
+      <img
+        id="asset-mandala-outer"
+        class="t3-chakra-ring t3-ring-outer"
+        src="assets/sprites/mandala_outer.webp"
+        alt=""
+        draggable="false"
+      />
+      <img
+        id="asset-mandala-inner"
+        class="t3-chakra-ring t3-ring-inner"
+        src="assets/sprites/mandala_inner.webp"
+        alt=""
+        draggable="false"
+      />
+
+      <!-- Circular Portraits inside the Golden Lotus Ring (for Bride & Groom scenes!) -->
+      <div id="chakra-portrait-wrap" class="t3-chakra-portrait-wrap">
+        <img
+          id="portrait-bride"
+          class="t3-portrait-img"
+          src="assets/sprites/bride_portrait.webp"
+          alt="वधू स्नेहल"
+          draggable="false"
+        />
+        <img
+          id="portrait-groom"
+          class="t3-portrait-img"
+          src="assets/sprites/groom_portrait.webp"
+          alt="वर विवेक"
+          draggable="false"
+        />
+      </div>
+    </div>
+
+    <!-- LAYER 3: ORNATE VERTICAL PASTEL LOTUS FRAME (from Reference Image 1) -->
+    <div id="frame-hub" class="t3-frame-hub" aria-hidden="true">
+      <div class="t3-frame-backdrop"></div>
+      <img
+        id="asset-lotus-frame"
+        class="t3-lotus-frame-img"
+        src="assets/sprites/lotus_frame.webp"
+        alt=""
+        draggable="false"
+      />
+    </div>
+
+    <!-- LAYER 4: INDEPENDENT BOTANICAL LEAVES & STEMS (Breeze sway + per-scene motion) -->
+    <div class="t3-botanical-layer" aria-hidden="true">
+      <img data-sprite="stem-tl-1" class="t3-sprite t3-stem" src="assets/sprites/stem_4.webp" alt="" draggable="false" />
+      <img data-sprite="stem-tl-2" class="t3-sprite t3-stem" src="assets/sprites/stem_6.webp" alt="" draggable="false" />
+      <img data-sprite="stem-tr-1" class="t3-sprite t3-stem" src="assets/sprites/stem_2.webp" alt="" draggable="false" />
+      <img data-sprite="stem-tr-2" class="t3-sprite t3-stem" src="assets/sprites/stem_8.webp" alt="" draggable="false" />
+      <img data-sprite="stem-bl-1" class="t3-sprite t3-stem" src="assets/sprites/stem_1.webp" alt="" draggable="false" />
+      <img data-sprite="stem-bl-2" class="t3-sprite t3-stem" src="assets/sprites/stem_5.webp" alt="" draggable="false" />
+      <img data-sprite="stem-br-1" class="t3-sprite t3-stem" src="assets/sprites/stem_3.webp" alt="" draggable="false" />
+      <img data-sprite="stem-br-2" class="t3-sprite t3-stem" src="assets/sprites/stem_7.webp" alt="" draggable="false" />
+    </div>
+
+    <!-- LAYER 5: INDEPENDENT COSMOS & SWEET PEA BLOOMS (Circular, Pendulum, Back-and-Forth, L-R Drift!) -->
+    <div class="t3-floral-layer" aria-hidden="true">
+      <!-- Top-Left Cluster -->
+      <img data-sprite="bloom-tl-pink" class="t3-sprite t3-bloom" src="assets/sprites/sprig_5.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-tl-deep" class="t3-sprite t3-bloom" src="assets/sprites/bloom_a_6.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-tl-pea" class="t3-sprite t3-bloom" src="assets/sprites/bloom_a_4.webp" alt="" draggable="false" />
+
+      <!-- Top-Right Cluster -->
+      <img data-sprite="bloom-tr-cosmos" class="t3-sprite t3-bloom" src="assets/sprites/bloom_a_2.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-tr-pea" class="t3-sprite t3-bloom" src="assets/sprites/sprig_6.webp" alt="" draggable="false" />
+
+      <!-- Bottom-Left Cluster -->
+      <img data-sprite="bloom-bl-hero" class="t3-sprite t3-bloom" src="assets/sprites/bloom_b_1.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-bl-pink" class="t3-sprite t3-bloom" src="assets/sprites/bloom_b_4.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-bl-sweet" class="t3-sprite t3-bloom" src="assets/sprites/bloom_a_5.webp" alt="" draggable="false" />
+
+      <!-- Bottom-Right Cluster (with Foreground Depth-of-Field Bokeh Purple Cosmos!) -->
+      <img data-sprite="bloom-br-pink" class="t3-sprite t3-bloom" src="assets/sprites/bloom_b_5.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-br-lilac" class="t3-sprite t3-bloom" src="assets/sprites/sprig_2.webp" alt="" draggable="false" />
+      <img data-sprite="bloom-br-bokeh" class="t3-sprite t3-bloom t3-bokeh" src="assets/sprites/bloom_a_1.webp" alt="" draggable="false" />
+    </div>
+
+    <!-- LAYER 6: FLOATING PETALS (Independent slow cinematic trajectories) -->
+    <div id="t3-petals-layer" class="t3-petals-layer" aria-hidden="true">
+      <img data-petal="0" class="t3-petal" src="assets/sprites/petal_1.webp" alt="" draggable="false" />
+      <img data-petal="1" class="t3-petal" src="assets/sprites/petal_2.webp" alt="" draggable="false" />
+      <img data-petal="2" class="t3-petal" src="assets/sprites/petal_3.webp" alt="" draggable="false" />
+      <img data-petal="3" class="t3-petal" src="assets/sprites/petal_5.webp" alt="" draggable="false" />
+      <img data-petal="4" class="t3-petal" src="assets/sprites/petal_6.webp" alt="" draggable="false" />
+      <img data-petal="5" class="t3-petal" src="assets/sprites/petal_7.webp" alt="" draggable="false" />
+      <img data-petal="6" class="t3-petal" src="assets/sprites/petal_8.webp" alt="" draggable="false" />
+      <img data-petal="7" class="t3-petal" src="assets/sprites/petal_9.webp" alt="" draggable="false" />
+      <img data-petal="8" class="t3-petal" src="assets/sprites/petal_10.webp" alt="" draggable="false" />
+      <img data-petal="9" class="t3-petal" src="assets/sprites/petal_12.webp" alt="" draggable="false" />
+    </div>
+
+    <!-- LAYER 7: DYNAMIC SCENE CONTENT CONTAINER (All Marathi sections rendered cleanly inside) -->
+    <div id="t3-scenes-host" class="t3-scenes-host"></div>
+
+    <!-- BOTTOM GENTLE NAVIGATION & SCROLL HINT -->
+    <div class="t3-bottom-nav" id="t3-bottom-nav">
+      <button id="t3-btn-prev" class="t3-nav-arrow" type="button" aria-label="मागील विभाग">‹</button>
+      <div class="t3-scroll-hint" id="t3-scroll-hint">
+        <span class="t3-hint-text">पुढे पाहण्यासाठी स्क्रोल करा</span>
+        <span class="t3-hint-chevron">⌄</span>
+      </div>
+      <button id="t3-btn-next" class="t3-nav-arrow" type="button" aria-label="पुढील विभाग">›</button>
+    </div>
+
+  </main>
+
+  <!-- =======================================================================
+       INTERACTIVE MARATHI TEMPLATE CUSTOMIZATION STUDIO DRAWER
+       Supports all Template Customization Rules:
+       - Edit all text, select Marathi presets, auto-filled Marathi Day (वार),
+         upload Ganesh/Bride/Groom photos, toggle optional sections,
+         reorder events, add custom events, hide empty optional fields!
+       ======================================================================= -->
+  <aside id="t3-editor-drawer" class="t3-editor-drawer" aria-hidden="true">
+    <div class="t3-editor-header">
+      <div>
+        <h2>निमंत्रण संपादन स्टुडिओ</h2>
+        <p>Template 3 • Marathi Hindu Wedding Customizer</p>
+      </div>
+      <button id="t3-editor-close" class="t3-icon-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+
+    <div id="t3-editor-body" class="t3-editor-body"></div>
+
+    <div class="t3-editor-footer">
+      <button id="t3-btn-reset" class="t3-btn-secondary" type="button">↺ मूळ मजकूर</button>
+      <button id="t3-btn-done" class="t3-btn-primary" type="button">✓ बदल लागू करा</button>
+    </div>
+  </aside>
+  <div id="t3-editor-backdrop" class="t3-editor-backdrop"></div>
+
+  <!-- RSVP CONFIRMATION MODAL -->
+  <div id="t3-rsvp-modal" class="t3-modal" aria-hidden="true">
+    <div class="t3-modal-card">
+      <button id="t3-rsvp-close" class="t3-icon-close modal-close" type="button" aria-label="बंद करा">✕</button>
+      <p class="t3-modal-tag">॥ सस्नेह उपस्थिती ॥</p>
+      <h3 id="t3-rsvp-modal-title">उपस्थिती कळवा</h3>
+      <p id="t3-rsvp-modal-msg" class="t3-modal-desc"></p>
+      <form id="t3-rsvp-form" class="t3-rsvp-form">
+        <label>
+          आपले नाव
+          <input type="text" id="rsvp-guest-name" required placeholder="उदा. श्री. राजेंद्र जोशी" />
+        </label>
+        <label>
+          एकूण पाहुणे संख्या
+          <select id="rsvp-guest-count">
+            <option value="1">१ व्यक्ती</option>
+            <option value="2" selected>२ व्यक्ती (सपरिवार)</option>
+            <option value="3">३ व्यक्ती</option>
+            <option value="4">४ व्यक्ती</option>
+            <option value="5+">५ किंवा अधिक</option>
+          </select>
+        </label>
+        <label>
+          शुभेच्छा संदेश (ऐच्छिक)
+          <textarea id="rsvp-guest-note" rows="2" placeholder="विवेक आणि स्नेहल यांना मनःपूर्वक शुभेच्छा!"></textarea>
+        </label>
+        <div class="t3-rsvp-actions">
+          <button type="submit" class="t3-btn-primary">🪷 उपस्थिती नोंदवा</button>
+          <a id="t3-rsvp-whatsapp-link" class="t3-btn-whatsapp" target="_blank" rel="noopener">WhatsApp वर कळवा</a>
+        </div>
+      </form>
+      <div id="t3-rsvp-thanks" class="t3-rsvp-thanks" hidden>
+        <div class="t3-thanks-icon">✦ 🪷 ✦</div>
+        <h4>मनःपूर्वक धन्यवाद!</h4>
+        <p>आपली उपस्थिती नोंदवली गेली आहे. आपल्या स्वागतासाठी आम्ही आतुर आहोत!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

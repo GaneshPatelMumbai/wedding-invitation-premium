@@ -1,6 +1,7 @@
 # Exclude large raw source assets and local helper scripts
 assets/source_video.mp4
 assets/raw/
+template3/assets/zip/
 publish_github.py
 __pycache__/
 .DS_Store
