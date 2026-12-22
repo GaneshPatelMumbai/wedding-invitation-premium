@@ -410,27 +410,27 @@
       }, 420)
     );
 
-    // 2) Doors finish swinging open -> Royal Gold Silk Curtains glow & sway (~1.6s)
+    // 2) Doors open to reveal Royal Gold Silk Curtains & Welcome Crest (~1.6s)
     introTimers.push(
       setTimeout(() => {
         introOverlay.classList.add('curtains-hold');
-      }, 1650)
+      }, 1600)
     );
 
-    // 3) After 2.35 seconds of golden curtain elegance, curtains automatically part sideways!
+    // 3) Begin smooth 4-second curtain slide-off animation (~1.4s hold on curtains, then 4.0s glide!)
     introTimers.push(
       setTimeout(() => {
         introOverlay.classList.add('curtains-parting');
         document.body.classList.remove('t4-locked');
         introFinished = true;
-      }, 4000)
+      }, 3000)
     );
 
-    // 4) Cleanly hide intro overlay once curtains glide off-screen
+    // 4) Cleanly retire intro overlay ONLY AFTER the full 4-second curtain slide finishes (3000 + 4100 = 7100ms)
     introTimers.push(
       setTimeout(() => {
         introOverlay.classList.add('is-done');
-      }, 6100)
+      }, 7100)
     );
   }
 
