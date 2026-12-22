@@ -1,0 +1,920 @@
+/* ==========================================================================
+   Template 5 — Sunlit Champagne, Vintage Rose & 3D Floral Spiral Invitation
+   Responsive for both Phone Portrait & Laptop Widescreen
+   ========================================================================== */
+
+:root {
+  --champagne-100: #fffaf2;
+  --champagne-200: #f6e7d4;
+  --champagne-300: #e7cfb8;
+  --champagne-400: #d5b498;
+  --bronze-deep: #5a2c16;
+  --bronze-mid: #7f4421;
+  --bronze-soft: #976443;
+  --rose-deep: #9f4653;
+  --rose-blush: #d98290;
+  --sage-deep: #5c6845;
+  --gold-rich: #b9832f;
+  --gold-bright: #e3b868;
+
+  --font-marathi: 'Noto Serif Devanagari', Georgia, serif;
+  --font-display-mr: 'Yatra One', 'Noto Serif Devanagari', serif;
+  --font-sans-mr: 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+
+  /* Responsive cartouche sizing: generous on laptop, perfectly fitted on phone */
+  --cartouche-size: min(78vmin, 600px, 92vw);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 52% 45%, #fbf0e1 0%, #e7d1bc 58%, #cfb197 100%);
+  color: var(--bronze-deep);
+  font-family: var(--font-marathi);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+.t5-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #fdf6eb 0%, #ebd8c4 64%, #d7bba2 100%);
+  transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+.t5-preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.t5-preloader-card {
+  text-align: center;
+  padding: 2rem 2.2rem;
+  max-width: 380px;
+  width: 88%;
+}
+
+.t5-preloader-emblem {
+  font-size: 1.5rem;
+  color: var(--gold-rich);
+  letter-spacing: 0.4em;
+  margin-bottom: 0.65rem;
+}
+
+.t5-preloader-mantra {
+  font-size: 0.95rem;
+  color: var(--gold-rich);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.t5-preloader-names {
+  font-family: var(--font-display-mr);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  font-weight: 400;
+  color: var(--bronze-deep);
+  margin-bottom: 1.35rem;
+}
+
+.t5-preloader-names span {
+  font-family: var(--font-marathi);
+  font-size: 0.65em;
+  color: var(--rose-deep);
+  margin: 0 0.25rem;
+}
+
+.t5-preloader-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 99px;
+  background: rgba(127, 68, 33, 0.16);
+  overflow: hidden;
+}
+
+.t5-preloader-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b9832f, #e3b868, #d98290);
+  transition: width 0.25s ease;
+}
+
+.t5-preloader-label {
+  margin-top: 0.85rem;
+  font-family: var(--font-sans-mr);
+  font-size: 0.82rem;
+  color: var(--bronze-soft);
+}
+
+/* ==========================================================================
+   TOP RIBBON, SCENE PILL & CHAPTER RAIL
+   ========================================================================== */
+.t5-progress-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #b9832f, #e5b769, #d98290);
+  box-shadow: 0 0 12px rgba(185, 131, 47, 0.5);
+  pointer-events: none;
+}
+
+.t5-top-controls {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  left: 1.15rem;
+  right: 1.15rem;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.t5-scene-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.44rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.78);
+  border: 1px solid rgba(185, 131, 47, 0.38);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 22px rgba(90, 44, 22, 0.1);
+  font-family: var(--font-sans-mr);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bronze-deep);
+}
+
+.t5-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-rich);
+  box-shadow: 0 0 8px rgba(185, 131, 47, 0.7);
+}
+
+.t5-control-actions {
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.t5-pill-btn {
+  padding: 0.46rem 1.02rem;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 88, 42, 0.36);
+  background: rgba(255, 250, 242, 0.86);
+  backdrop-filter: blur(10px);
+  color: var(--bronze-deep);
+  font-family: var(--font-sans-mr);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(90, 44, 22, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.t5-pill-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+/* Chapter Rail */
+.t5-chapter-rail {
+  position: fixed;
+  right: 1.05rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.t5-rail-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(143, 88, 42, 0.55);
+  background: rgba(255, 250, 242, 0.76);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.t5-rail-dot span {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  padding: 0.22rem 0.68rem;
+  border-radius: 99px;
+  background: rgba(90, 44, 22, 0.9);
+  color: #fffaf2;
+  font-family: var(--font-sans-mr);
+  font-size: 0.72rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.t5-rail-dot:hover span,
+.t5-rail-dot.active span {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.t5-rail-dot.active {
+  background: var(--gold-rich);
+  border-color: var(--bronze-deep);
+  transform: scale(1.32);
+  box-shadow: 0 0 10px rgba(185, 131, 47, 0.55);
+}
+
+/* ==========================================================================
+   PINNED SINGLE-STAGE SUNLIT FLORAL 3D Z-TUNNEL CANVAS
+   ========================================================================== */
+.t5-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  perspective: 1150px;
+}
+
+.t5-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.t5-bg-img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center center;
+  will-change: transform;
+  filter: saturate(1.03);
+}
+
+/* Animated Diagonal Sunbeam God-Rays (Matches the warm morning light in all 7 images!) */
+.t5-sun-rays {
+  position: absolute;
+  inset: -15%;
+  background:
+    repeating-linear-gradient(
+      128deg,
+      rgba(255, 248, 232, 0) 0%,
+      rgba(255, 248, 232, 0.22) 6%,
+      rgba(255, 244, 218, 0) 13%,
+      rgba(255, 248, 232, 0.14) 20%,
+      rgba(255, 248, 232, 0) 29%
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+  animation: sunRayBreathe 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes sunRayBreathe {
+  0% { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.58; }
+  100% { transform: translate3d(2.5%, 1.5%, 0) scale(1.04); opacity: 0.88; }
+}
+
+.t5-ambient-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 248, 236, 0.18) 0%, rgba(218, 185, 152, 0.18) 70%, rgba(168, 128, 96, 0.28) 100%);
+  transition: background 0.9s ease;
+  pointer-events: none;
+}
+
+.t5-motes-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3D OUTWARD SPIRAL FLORAL VORTEX (Center -> Corners -> Outside Viewport)
+   ========================================================================== */
+.t5-spiral-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.t5-spiral-back { z-index: 4; }
+.t5-spiral-front { z-index: 28; }
+
+.t5-spiral-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+
+.t5-spiral-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(102, 56, 30, 0.16));
+}
+
+/* ==========================================================================
+   3D ASTEROID Z-TUNNEL SCENES HOST (Small -> Full Focus -> Huge Into Thin Air)
+   ========================================================================== */
+.t5-scenes-host {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.t5-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+
+.t5-scene.is-active {
+  pointer-events: auto;
+}
+
+/* Opening Hero Scene (Image 3 style — floating gold calligraphy in open sunlight!) */
+.t5-hero-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: min(88vw, 560px);
+  padding: 1rem;
+  gap: 0.55rem;
+  transform-style: preserve-3d;
+}
+
+.t5-callig-img {
+  width: min(82vw, 460px);
+  max-height: 46dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(120, 62, 24, 0.22));
+  animation: heroFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.018); }
+}
+
+.t5-hero-sub {
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.76rem, 1.45vmin, 0.94rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--bronze-mid);
+  padding: 0.34rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.65);
+  border: 1px solid rgba(185, 131, 47, 0.36);
+  backdrop-filter: blur(6px);
+}
+
+/* Floating Extracted Floral Cartouche Stage (Images 1, 2, 6, 7!) */
+.t5-cartouche-stage {
+  position: relative;
+  width: var(--cartouche-size);
+  height: var(--cartouche-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.t5-cartouche-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 38px rgba(102, 56, 30, 0.16));
+}
+
+/* Cleanly bounded interior text safe-zone inside all 4 quatrefoil frames */
+.t5-cartouche-inner {
+  position: relative;
+  z-index: 4;
+  width: 63%;
+  max-height: 60%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(0.16rem, 0.55vmin, 0.36rem);
+  padding: 0.25rem 0.4rem;
+  transform: translateZ(26px);
+}
+
+.t5-cartouche-inner::-webkit-scrollbar { display: none; }
+
+/* Slightly tighter inner width for lush rose wreath frames (Images 2 & 6) */
+.t5-cartouche-stage.is-wreath .t5-cartouche-inner {
+  width: 56%;
+  max-height: 54%;
+}
+
+/* ==========================================================================
+   WARM GOLD-EMBOSSED MARATHI TYPOGRAPHY
+   ========================================================================== */
+.t5-kicker {
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.64rem, 1.15vmin, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-rich);
+}
+
+.t5-heading-main {
+  font-family: var(--font-display-mr);
+  font-size: clamp(1.12rem, 2.45vmin, 1.72rem);
+  font-weight: 400;
+  line-height: 1.24;
+  background: linear-gradient(
+    112deg,
+    #6e3214 0%,
+    #a85d24 30%,
+    #d69b41 50%,
+    #8e3f1d 72%,
+    #5a2710 100%
+  );
+  background-size: 230% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(110, 50, 20, 0.12));
+  animation: bronzeGoldSweep 6.4s ease-in-out infinite;
+}
+
+@keyframes bronzeGoldSweep {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+.t5-script-accent {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 4vmin, 3rem);
+  line-height: 1.04;
+  color: var(--rose-deep);
+  text-shadow: 0 3px 12px rgba(159, 70, 83, 0.15);
+}
+
+.t5-spotlight-name-mr {
+  font-family: var(--font-display-mr);
+  font-size: clamp(1.26rem, 2.65vmin, 1.9rem);
+  color: var(--bronze-deep);
+  line-height: 1.22;
+}
+
+.t5-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: min(145px, 66%);
+  margin: 0.06rem auto;
+  color: var(--gold-rich);
+  font-size: 0.78rem;
+}
+
+.t5-divider::before,
+.t5-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.t5-mantra-text {
+  font-size: clamp(0.74rem, 1.42vmin, 0.94rem);
+  line-height: 1.54;
+  color: var(--bronze-deep);
+  white-space: pre-line;
+  font-weight: 500;
+}
+
+.t5-body-text {
+  font-size: clamp(0.7rem, 1.35vmin, 0.9rem);
+  line-height: 1.48;
+  color: var(--bronze-deep);
+  white-space: pre-line;
+  max-width: 100%;
+}
+
+.t5-parents-text {
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.66rem, 1.18vmin, 0.82rem);
+  color: var(--bronze-soft);
+  line-height: 1.38;
+}
+
+/* Ganesh Emblem & Optional Portrait */
+.t5-ganesh-wrap {
+  width: clamp(50px, 8.6vmin, 76px);
+  height: clamp(50px, 8.6vmin, 76px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255, 251, 242, 0.96) 0%, rgba(242, 220, 186, 0.52) 100%);
+  border: 1.5px solid rgba(185, 131, 47, 0.65);
+  box-shadow: 0 6px 18px rgba(127, 68, 33, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.t5-ganesh-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.t5-ganesh-svg { width: 72%; height: 72%; }
+
+.t5-mini-portrait {
+  width: clamp(60px, 10vmin, 88px);
+  height: clamp(60px, 10vmin, 88px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #fffaf2;
+  box-shadow: 0 0 0 2px var(--gold-rich), 0 8px 22px rgba(90, 44, 22, 0.2);
+  flex-shrink: 0;
+}
+.t5-mini-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Ceremony Meta Plaque */
+.t5-meta-box {
+  width: 100%;
+  padding: 0.38rem 0.58rem;
+  border-radius: 12px;
+  background: rgba(255, 251, 244, 0.76);
+  border: 1px solid rgba(185, 131, 47, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  text-align: center;
+}
+
+.t5-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.64rem, 1.16vmin, 0.78rem);
+  line-height: 1.3;
+  color: var(--bronze-deep);
+}
+
+.t5-meta-label {
+  font-weight: 700;
+  color: var(--gold-rich);
+}
+
+.t5-dress-badge {
+  display: inline-block;
+  margin-top: 0.06rem;
+  padding: 0.1rem 0.52rem;
+  border-radius: 99px;
+  background: rgba(227, 184, 104, 0.22);
+  border: 1px solid rgba(185, 131, 47, 0.42);
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.6rem, 1.02vmin, 0.7rem);
+  font-weight: 600;
+  color: var(--bronze-mid);
+}
+
+.t5-mangalashtak {
+  font-size: clamp(0.7rem, 1.2vmin, 0.82rem);
+  font-style: italic;
+  color: var(--rose-deep);
+  font-weight: 700;
+}
+
+/* Action Buttons */
+.t5-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  margin-top: 0.16rem;
+}
+
+.t5-btn-cta,
+.t5-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.64rem, 1.12vmin, 0.76rem);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.t5-btn-cta {
+  border: none;
+  background: linear-gradient(135deg, #8e4a21 0%, #b97d32 58%, #cc7b82 100%);
+  color: #fffdf9;
+  box-shadow: 0 7px 18px rgba(127, 68, 33, 0.26);
+}
+
+.t5-btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(127, 68, 33, 0.34);
+}
+
+.t5-btn-outline {
+  border: 1px solid rgba(143, 88, 42, 0.36);
+  background: rgba(255, 251, 244, 0.9);
+  color: var(--bronze-deep);
+}
+
+.t5-btn-outline:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: var(--gold-rich);
+}
+
+.t5-signoff {
+  margin-top: 0.12rem;
+  font-size: clamp(0.72rem, 1.28vmin, 0.86rem);
+  font-weight: 600;
+  color: var(--bronze-mid);
+}
+
+.t5-rsvp-contact-pill {
+  font-family: var(--font-sans-mr);
+  font-size: clamp(0.62rem, 1.06vmin, 0.72rem);
+  color: var(--bronze-soft);
+}
+
+/* ==========================================================================
+   BOTTOM NAVIGATION & SCROLL HINT
+   ========================================================================== */
+.t5-bottom-nav {
+  position: fixed;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.t5-nav-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 88, 42, 0.32);
+  background: rgba(255, 250, 242, 0.84);
+  backdrop-filter: blur(8px);
+  color: var(--bronze-deep);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.t5-nav-arrow:hover { transform: scale(1.08); background: #ffffff; }
+.t5-nav-arrow:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+.t5-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.94rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.82);
+  border: 1px solid rgba(185, 131, 47, 0.36);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-sans-mr);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bronze-mid);
+  white-space: nowrap;
+}
+
+.t5-hint-chevron {
+  display: inline-block;
+  font-size: 0.98rem;
+  animation: gentleBob 1.7s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(3px); }
+}
+
+/* ==========================================================================
+   CUSTOMIZATION STUDIO DRAWER & RSVP MODAL
+   ========================================================================== */
+.t5-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(64, 34, 16, 0.42);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.t5-editor-backdrop.open { opacity: 1; visibility: visible; }
+
+.t5-editor-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 94vw);
+  z-index: 100;
+  background: #fffcf7;
+  border-left: 1px solid rgba(185, 131, 47, 0.35);
+  box-shadow: -16px 0 48px rgba(64, 34, 16, 0.24);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.22, 0.85, 0.24, 1);
+  font-family: var(--font-sans-mr);
+}
+.t5-editor-drawer.open { transform: translateX(0); }
+
+.t5-editor-header {
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid rgba(143, 88, 42, 0.14);
+  background: linear-gradient(135deg, #faefe0 0%, #fff7ed 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.t5-editor-header h2 { font-family: var(--font-marathi); font-size: 1.15rem; color: var(--bronze-deep); }
+.t5-editor-header p { font-size: 0.74rem; color: var(--bronze-soft); }
+
+.t5-icon-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 88, 42, 0.25);
+  background: #ffffff;
+  color: var(--bronze-deep);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.t5-editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ed-card { border: 1px solid rgba(143, 88, 42, 0.16); border-radius: 14px; background: #ffffff; overflow: hidden; }
+.ed-card-head { padding: 0.72rem 0.95rem; background: #fbf3e7; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; cursor: pointer; }
+.ed-card-title { font-weight: 700; font-size: 0.88rem; color: var(--bronze-deep); }
+.ed-card-controls { display: flex; align-items: center; gap: 0.35rem; }
+.ed-mini-btn { padding: 0.2rem 0.46rem; border-radius: 6px; border: 1px solid rgba(143, 88, 42, 0.25); background: #ffffff; color: var(--bronze-deep); font-size: 0.72rem; cursor: pointer; }
+.ed-mini-btn.danger { color: #a12b49; border-color: rgba(161, 43, 73, 0.3); }
+.ed-toggle { display: inline-flex; align-items: center; gap: 0.28rem; font-size: 0.74rem; color: var(--bronze-mid); cursor: pointer; }
+.ed-card-body { padding: 0.88rem 0.95rem; display: flex; flex-direction: column; gap: 0.62rem; border-top: 1px solid rgba(143, 88, 42, 0.08); }
+.ed-card.collapsed .ed-card-body { display: none; }
+.ed-field { display: flex; flex-direction: column; gap: 0.24rem; }
+.ed-field label { font-size: 0.74rem; font-weight: 600; color: var(--bronze-mid); }
+.ed-field input, .ed-field textarea, .ed-field select { width: 100%; padding: 0.48rem 0.66rem; border-radius: 8px; border: 1px solid rgba(143, 88, 42, 0.24); background: #fffdf9; font-family: var(--font-sans-mr); font-size: 0.83rem; color: var(--bronze-deep); }
+.ed-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.58rem; }
+.ed-presets { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-top: 0.18rem; }
+.ed-preset-chip { padding: 0.24rem 0.56rem; border-radius: 99px; border: 1px solid rgba(185, 131, 47, 0.45); background: #fff8ec; color: #7f4d18; font-family: var(--font-sans-mr); font-size: 0.7rem; cursor: pointer; }
+.ed-add-event-btn { width: 100%; padding: 0.7rem; border-radius: 12px; border: 1.5px dashed rgba(143, 88, 42, 0.42); background: #fbf3e7; color: var(--bronze-deep); font-family: var(--font-sans-mr); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+
+.t5-editor-footer { padding: 0.88rem 1.2rem; border-top: 1px solid rgba(143, 88, 42, 0.14); display: flex; justify-content: space-between; gap: 0.75rem; background: #ffffff; }
+.t5-btn-primary, .t5-btn-secondary, .t5-btn-whatsapp { padding: 0.6rem 1.12rem; border-radius: 999px; font-family: var(--font-sans-mr); font-size: 0.83rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.t5-btn-primary { border: none; background: linear-gradient(135deg, #8e4a21, #c68736); color: #ffffff; }
+.t5-btn-secondary { border: 1px solid rgba(143, 88, 42, 0.32); background: #ffffff; color: var(--bronze-deep); }
+.t5-btn-whatsapp { border: none; background: #259b52; color: #ffffff; }
+
+.t5-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(64, 34, 16, 0.5); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; padding: 1rem; }
+.t5-modal.open { opacity: 1; visibility: visible; }
+.t5-modal-card { position: relative; width: min(430px, 95vw); padding: 1.75rem 1.55rem; border-radius: 22px; background: linear-gradient(180deg, #fffdf9 0%, #f8ecdc 100%); border: 1px solid rgba(185, 131, 47, 0.48); box-shadow: 0 24px 60px rgba(64, 34, 16, 0.28); font-family: var(--font-sans-mr); }
+.modal-close { position: absolute; top: 0.9rem; right: 0.9rem; }
+.t5-modal-tag { font-size: 0.78rem; font-weight: 700; color: var(--gold-rich); text-align: center; }
+.t5-modal-card h3 { font-family: var(--font-display-mr); font-size: 1.55rem; color: var(--bronze-deep); text-align: center; margin: 0.2rem 0 0.4rem; }
+.t5-modal-desc { font-size: 0.85rem; color: var(--bronze-soft); text-align: center; margin-bottom: 1rem; }
+.t5-rsvp-form { display: flex; flex-direction: column; gap: 0.72rem; }
+.t5-rsvp-form label { display: flex; flex-direction: column; gap: 0.24rem; font-size: 0.79rem; font-weight: 600; color: var(--bronze-mid); }
+.t5-rsvp-form input, .t5-rsvp-form select, .t5-rsvp-form textarea { padding: 0.52rem 0.72rem; border-radius: 10px; border: 1px solid rgba(143, 88, 42, 0.26); background: #ffffff; font-family: var(--font-sans-mr); font-size: 0.86rem; color: var(--bronze-deep); }
+.t5-rsvp-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.35rem; }
+.t5-rsvp-actions > * { flex: 1; min-width: 145px; }
+.t5-rsvp-thanks { text-align: center; padding: 1.15rem 0.5rem; }
+.t5-thanks-icon { font-size: 1.65rem; color: var(--gold-rich); margin-bottom: 0.4rem; }
+.t5-rsvp-thanks h4 { font-family: var(--font-display-mr); font-size: 1.45rem; color: var(--bronze-deep); margin-bottom: 0.35rem; }
+
+/* ==========================================================================
+   RESPONSIVE PHONE & LAPTOP REFINEMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --cartouche-size: min(94vw, 68dvh, 480px);
+  }
+
+  .t5-top-controls {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .t5-scene-pill,
+  .t5-pill-btn {
+    padding: 0.38rem 0.78rem;
+    font-size: 0.74rem;
+  }
+
+  .t5-chapter-rail {
+    right: 0.45rem;
+    gap: 0.46rem;
+  }
+
+  .t5-rail-dot span { display: none; }
+
+  .t5-cartouche-inner {
+    width: 66%;
+    max-height: 62%;
+  }
+
+  .t5-cartouche-stage.is-wreath .t5-cartouche-inner {
+    width: 59%;
+    max-height: 56%;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --cartouche-size: min(76vmin, 620px);
+  }
+}
