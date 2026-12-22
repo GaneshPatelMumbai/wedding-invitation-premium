@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>विवेक आणि स्नेहल — शाही शुभविवाह निमंत्रण | Template 4</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23630e1e'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3d48b' font-size='34'>🪷</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body class="t4-locked">
+
+  <!-- =======================================================================
+       PRELOADER
+       ======================================================================= -->
+  <div id="t4-preloader" class="t4-preloader">
+    <div class="t4-preloader-card">
+      <div class="t4-preloader-lotus">✦ 🪷 ✦</div>
+      <p class="t4-preloader-mantra">॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="t4-preloader-names">विवेक <span>व</span> स्नेहल</h1>
+      <div class="t4-preloader-track">
+        <div id="t4-preloader-bar" class="t4-preloader-fill"></div>
+      </div>
+      <p id="t4-preloader-label" class="t4-preloader-label">शाही निमंत्रण तयार होत आहे…</p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       ACT I: GRAND ROYAL OPENING OVERLAY
+       1) Closed Royal Crimson Double Doors + Real-Time Verlet Physics Satin Ribbon
+       2) Pull either ribbon tail downward -> Bow physically unties & falls away
+       3) Red Velvet Doors swing slowly open in 3D perspective
+       4) Shimmering Royal Champagne-Gold Silk Curtains glow for ~2.3s,
+          then automatically part sideways to reveal the live Template 4 stage!
+       ======================================================================= -->
+  <div id="t4-intro-overlay" class="t4-intro-overlay" aria-label="निमंत्रण उघडा">
+    <!-- Subtle Royal Velvet Ambient Backdrop behind opening doors -->
+    <div class="t4-intro-ambient" aria-hidden="true"></div>
+
+    <!-- LAYER A (BEHIND DOORS): SHIMMERING ROYAL GOLD SILK CURTAINS -->
+    <div id="t4-curtain-stage" class="t4-curtain-stage" aria-hidden="true">
+      <div class="t4-curtain-glow"></div>
+      <div id="t4-curtain-left" class="t4-curtain-wing t4-curtain-left">
+        <div class="t4-curtain-fabric"></div>
+        <div class="t4-curtain-sheen"></div>
+        <div class="t4-curtain-zari-edge"></div>
+        <div class="t4-curtain-tassels"></div>
+      </div>
+      <div id="t4-curtain-right" class="t4-curtain-wing t4-curtain-right">
+        <div class="t4-curtain-fabric"></div>
+        <div class="t4-curtain-sheen"></div>
+        <div class="t4-curtain-zari-edge"></div>
+        <div class="t4-curtain-tassels"></div>
+      </div>
+      <div class="t4-curtain-valance"></div>
+      <div id="t4-curtain-crest" class="t4-curtain-crest">
+        <span>॥ शुभमंगल स्वागतम् ॥</span>
+        <strong>विवेक &amp; स्नेहल</strong>
+      </div>
+    </div>
+
+    <!-- LAYER B: 3D ROYAL CRIMSON DOUBLE DOORS (Split cleanly at center seam) -->
+    <div id="t4-doors-shell" class="t4-doors-shell">
+      <div class="t4-door-light-spill" id="t4-door-light-spill" aria-hidden="true"></div>
+      <div class="t4-doors-viewport" id="t4-doors-viewport">
+        <div id="t4-door-left" class="t4-door-leaf t4-door-left">
+          <img src="assets/door_left.webp" alt="" draggable="false" />
+          <div class="t4-door-sheen"></div>
+        </div>
+        <div id="t4-door-right" class="t4-door-leaf t4-door-right">
+          <img src="assets/door_right.webp" alt="" draggable="false" />
+          <div class="t4-door-sheen"></div>
+        </div>
+      </div>
+
+      <!-- LAYER C: INTERACTIVE VERLET PHYSICS CRIMSON SATIN RIBBON & GOLD BROOCH -->
+      <canvas id="t4-ribbon-canvas" class="t4-ribbon-canvas"></canvas>
+
+      <!-- Arising Interactive Prompt -->
+      <div id="t4-pull-prompt" class="t4-pull-prompt" role="status">
+        <span class="t4-pull-badge">✦ रिबन खाली ओढा ✦</span>
+        <span class="t4-pull-sub">Click &amp; drag either ribbon end down to untie</span>
+        <span class="t4-pull-arrows">↓ &nbsp; ↓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOP RIBBON, SCENE PILL & CHAPTER RAIL (Visible once curtains part)
+       ======================================================================= -->
+  <div id="t4-progress-ribbon" class="t4-progress-ribbon" aria-hidden="true"></div>
+
+  <header class="t4-top-controls" id="t4-top-controls">
+    <div class="t4-scene-pill" id="t4-scene-pill">
+      <span class="t4-pill-dot"></span>
+      <span id="t4-scene-pill-text">श्री गणेश वंदना</span>
+    </div>
+    <div class="t4-control-actions">
+      <button id="t4-btn-replay" class="t4-pill-btn t4-pill-ghost" type="button" title="रिबन पुन्हा उघडा">
+        🎀 पुन्हा पहा
+      </button>
+      <button id="t4-btn-customize" class="t4-pill-btn" type="button" title="निमंत्रण संपादित करा">
+        ✨ संपादन करा
+      </button>
+    </div>
+  </header>
+
+  <!-- RIGHT VERTICAL CHAPTER DOTS -->
+  <nav id="t4-chapter-rail" class="t4-chapter-rail" aria-label="विभाग नेव्हिगेशन"></nav>
+
+  <!-- =======================================================================
+       ACT II: PINNED SINGLE-STAGE ROYAL CRIMSON & GOLD MOTION-GRAPHICS CANVAS
+       ======================================================================= -->
+  <main id="t4-stage" class="t4-stage" aria-live="polite">
+    <!-- Full-Viewport Royal Crimson Velvet Theater Backdrop + Ambient Shimmer -->
+    <div id="t4-velvet-bg" class="t4-velvet-bg" aria-hidden="true"></div>
+    <div id="t4-ambient-aura" class="t4-ambient-aura" aria-hidden="true"></div>
+
+    <!-- 3D TELESCOPE / ASTEROID FLY-BY PETAL DEPTH FIELD (Back Layer) -->
+    <div id="t4-depth-back" class="t4-depth-field t4-depth-back" aria-hidden="true"></div>
+
+    <!-- ROYAL PARTICLE & LIGHT-RAY FX CANVAS (Gold embers, diamond glints, haldi dust) -->
+    <canvas id="t4-fx-canvas" class="t4-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- CENTERED 9:16 ROYAL MUGHAL ARCH FOLIO STAGE (3D Perspective Host) -->
+    <div id="t4-folio" class="t4-folio">
+      <!-- Cross-Dissolving Uploaded Artwork Backgrounds -->
+      <div class="t4-art-stack" aria-hidden="true">
+        <img id="art-diamond" class="t4-art-layer" src="assets/bg_diamond.webp" alt="" draggable="false" />
+        <img id="art-arch" class="t4-art-layer" src="assets/bg_arch.webp" alt="" draggable="false" />
+        <img id="art-circle" class="t4-art-layer" src="assets/bg_circle.webp" alt="" draggable="false" />
+        <img id="art-rings" class="t4-art-layer" src="assets/bg_rings.webp" alt="" draggable="false" />
+        <img id="art-mandap" class="t4-art-layer" src="assets/bg_mandap.webp" alt="" draggable="false" />
+      </div>
+
+      <!-- PROCEDURAL MOTION GRAPHICS LAYER 1: Rotating Sacred Gold Filigree Halo -->
+      <div id="t4-gold-mandala" class="t4-gold-mandala" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="t4GoldRing" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f5d58c" stop-opacity="0.85" />
+              <stop offset="50%" stop-color="#c69034" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f7dca0" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="182" stroke="url(#t4GoldRing)" stroke-width="1.2" stroke-dasharray="3 6" />
+          <circle cx="200" cy="200" r="168" stroke="url(#t4GoldRing)" stroke-width="1" />
+          <g stroke="url(#t4GoldRing)" stroke-width="1.15" opacity="0.72">
+            <path d="M200 14 Q212 34 200 48 Q188 34 200 14 Z" />
+            <path d="M200 386 Q212 366 200 352 Q188 366 200 386 Z" />
+            <path d="M14 200 Q34 212 48 200 Q34 188 14 200 Z" />
+            <path d="M386 200 Q366 212 352 200 Q366 188 386 200 Z" />
+            <path d="M68 68 Q90 74 96 96 Q74 90 68 68 Z" />
+            <path d="M332 68 Q310 74 304 96 Q326 90 332 68 Z" />
+            <path d="M68 332 Q90 326 96 304 Q74 310 68 332 Z" />
+            <path d="M332 332 Q310 326 304 304 Q326 310 332 332 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- PROCEDURAL MOTION GRAPHICS LAYER 2: Swaying Golden Pearl Arch Latkans (Tassels) -->
+      <div id="t4-arch-tassels" class="t4-arch-tassels" aria-hidden="true">
+        <div class="t4-tassel t4-tassel-1"><span></span><i></i></div>
+        <div class="t4-tassel t4-tassel-2"><span></span><i></i></div>
+        <div class="t4-tassel t4-tassel-3"><span></span><i></i></div>
+        <div class="t4-tassel t4-tassel-4"><span></span><i></i></div>
+        <div class="t4-tassel t4-tassel-5"><span></span><i></i></div>
+      </div>
+
+      <!-- PROCEDURAL MOTION GRAPHICS LAYER 3: Volumetric Warm Light Sweep & Corner Glows -->
+      <div id="t4-folio-sheen" class="t4-folio-sheen" aria-hidden="true"></div>
+      <div id="t4-ring-glint" class="t4-ring-glint" aria-hidden="true">✦</div>
+
+      <!-- LAYER 4: 3D SCENE CONTENT HOST (All Marathi Sections with 3D Depth Typography) -->
+      <div id="t4-scenes-host" class="t4-scenes-host"></div>
+
+      <!-- Decorative Outer Burnished Gold Frame Rim -->
+      <div class="t4-folio-rim" aria-hidden="true"></div>
+    </div>
+
+    <!-- 3D TELESCOPE / ASTEROID FLY-BY PETAL DEPTH FIELD (Front Foreground Bokeh Layer) -->
+    <div id="t4-depth-front" class="t4-depth-field t4-depth-front" aria-hidden="true"></div>
+
+    <!-- BOTTOM GENTLE NAVIGATION & SCROLL HINT -->
+    <div class="t4-bottom-nav" id="t4-bottom-nav">
+      <button id="t4-btn-prev" class="t4-nav-arrow" type="button" aria-label="मागील विभाग">‹</button>
+      <div class="t4-scroll-hint" id="t4-scroll-hint">
+        <span class="t4-hint-text">पुढे पाहण्यासाठी स्क्रोल करा</span>
+        <span class="t4-hint-chevron">⌄</span>
+      </div>
+      <button id="t4-btn-next" class="t4-nav-arrow" type="button" aria-label="पुढील विभाग">›</button>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       INTERACTIVE MARATHI TEMPLATE CUSTOMIZATION STUDIO DRAWER
+       ======================================================================= -->
+  <aside id="t4-editor-drawer" class="t4-editor-drawer" aria-hidden="true">
+    <div class="t4-editor-header">
+      <div>
+        <h2>निमंत्रण संपादन स्टुडिओ</h2>
+        <p>Template 4 • Royal Crimson &amp; Gold Lotus Customizer</p>
+      </div>
+      <button id="t4-editor-close" class="t4-icon-close" type="button" aria-label="बंद करा">✕</button>
+    </div>
+
+    <div id="t4-editor-body" class="t4-editor-body"></div>
+
+    <div class="t4-editor-footer">
+      <button id="t4-btn-reset" class="t4-btn-secondary" type="button">↺ मूळ मजकूर</button>
+      <button id="t4-btn-done" class="t4-btn-primary" type="button">✓ बदल लागू करा</button>
+    </div>
+  </aside>
+  <div id="t4-editor-backdrop" class="t4-editor-backdrop"></div>
+
+  <!-- RSVP CONFIRMATION MODAL -->
+  <div id="t4-rsvp-modal" class="t4-modal" aria-hidden="true">
+    <div class="t4-modal-card">
+      <button id="t4-rsvp-close" class="t4-icon-close modal-close" type="button" aria-label="बंद करा">✕</button>
+      <p class="t4-modal-tag">॥ सस्नेह उपस्थिती ॥</p>
+      <h3 id="t4-rsvp-modal-title">उपस्थिती कळवा</h3>
+      <p id="t4-rsvp-modal-msg" class="t4-modal-desc"></p>
+      <form id="t4-rsvp-form" class="t4-rsvp-form">
+        <label>
+          आपले नाव
+          <input type="text" id="rsvp-guest-name" required placeholder="उदा. श्री. राजेंद्र जोशी" />
+        </label>
+        <label>
+          एकूण पाहुणे संख्या
+          <select id="rsvp-guest-count">
+            <option value="1">१ व्यक्ती</option>
+            <option value="2" selected>२ व्यक्ती (सपरिवार)</option>
+            <option value="3">३ व्यक्ती</option>
+            <option value="4">४ व्यक्ती</option>
+            <option value="5+">५ किंवा अधिक</option>
+          </select>
+        </label>
+        <label>
+          शुभेच्छा संदेश (ऐच्छिक)
+          <textarea id="rsvp-guest-note" rows="2" placeholder="विवेक आणि स्नेहल यांना मनःपूर्वक शुभेच्छा!"></textarea>
+        </label>
+        <div class="t4-rsvp-actions">
+          <button type="submit" class="t4-btn-primary">🪷 उपस्थिती नोंदवा</button>
+          <a id="t4-rsvp-whatsapp-link" class="t4-btn-whatsapp" target="_blank" rel="noopener">WhatsApp वर कळवा</a>
+        </div>
+      </form>
+      <div id="t4-rsvp-thanks" class="t4-rsvp-thanks" hidden>
+        <div class="t4-thanks-icon">✦ 🪷 ✦</div>
+        <h4>मनःपूर्वक धन्यवाद!</h4>
+        <p>आपली उपस्थिती नोंदवली गेली आहे. आपल्या स्वागतासाठी आम्ही आतुर आहोत!</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
