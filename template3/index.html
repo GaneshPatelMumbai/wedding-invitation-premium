@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
@@ -67,8 +67,12 @@
       draggable="false"
     />
 
+    <!-- LAYER 1B: 3D TELESCOPE DEPTH FIELD — FAR/MID LAYER (Behind Mandala) -->
+    <div id="t3-depth-back" class="t3-depth-field t3-depth-back" aria-hidden="true"></div>
+
     <!-- LAYER 2: 3-LAYER CONCENTRIC ROTATING LOTUS CHAKRA + PORTRAIT HUB -->
     <div id="chakra-hub" class="t3-chakra-hub" aria-hidden="true">
+      <div id="chakra-porcelain" class="t3-chakra-porcelain"></div>
       <img
         id="asset-mandala-lineart"
         class="t3-chakra-ring t3-ring-lineart"
@@ -173,6 +177,9 @@
     <!-- LAYER 7: DYNAMIC SCENE CONTENT CONTAINER (All Marathi sections rendered cleanly inside) -->
     <div id="t3-scenes-host" class="t3-scenes-host"></div>
 
+    <!-- LAYER 8: 3D TELESCOPE DEPTH FIELD — NEAR FOREGROUND ASTEROID FLY-BY BOKEH -->
+    <div id="t3-depth-front" class="t3-depth-field t3-depth-front" aria-hidden="true"></div>
+
     <!-- BOTTOM GENTLE NAVIGATION & SCROLL HINT -->
     <div class="t3-bottom-nav" id="t3-bottom-nav">
       <button id="t3-btn-prev" class="t3-nav-arrow" type="button" aria-label="मागील विभाग">‹</button>
@@ -249,6 +256,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -326,6 +326,28 @@ body {
   transform: translate3d(-50%, -50%, 0);
 }
 
+/* Soft circular watercolor porcelain glow inside single-mandala scenes (Ganesh & Family) */
+.t3-chakra-porcelain {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 253, 255, 0.94) 0%,
+    rgba(252, 245, 255, 0.86) 68%,
+    rgba(245, 232, 254, 0.35) 92%,
+    rgba(245, 232, 254, 0) 100%
+  );
+  box-shadow: inset 0 0 28px rgba(217, 172, 86, 0.14), 0 0 42px rgba(255, 250, 255, 0.55);
+  will-change: opacity, transform;
+}
+
 .t3-chakra-ring {
   position: absolute;
   left: 50%;
@@ -351,8 +373,8 @@ body {
 }
 
 .t3-ring-inner {
-  width: 72%;
-  height: 72%;
+  width: 74%;
+  height: 74%;
   z-index: 3;
   filter: drop-shadow(0 6px 16px rgba(184, 135, 53, 0.2));
 }
@@ -434,6 +456,50 @@ body {
 .t3-floral-layer { z-index: 15; }
 .t3-petals-layer { z-index: 18; }
 
+/* ==========================================================================
+   3D TELESCOPE / ASTEROID FLY-BY FLORAL DEPTH FIELD
+   Far/Mid flowers sit behind the mandala (z:5); close foreground bokeh blooms
+   accelerate radially outward off the side-front of the viewport (z:26).
+   ========================================================================== */
+.t3-depth-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.t3-depth-back { z-index: 5; }
+.t3-depth-front { z-index: 26; }
+
+.t3-flyby-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+
+.t3-flyby-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.t3-flyby-sharp {
+  filter: drop-shadow(0 8px 18px rgba(74, 35, 107, 0.16));
+}
+
+.t3-flyby-blur {
+  opacity: 0;
+  filter: drop-shadow(0 16px 32px rgba(74, 35, 107, 0.22));
+}
+
 .t3-sprite,
 .t3-petal {
   position: absolute;
@@ -510,30 +576,80 @@ body {
   display: none;
 }
 
-/* Split Portrait Layout (Bride on Right / Groom on Left — Matches Ref 4 & 5!) */
+/* Circular Mandala Inner Aperture (Ganesh Vandana = Image 3, Cordial Invitation = Image 4) */
+.t3-circular-content {
+  width: min(35vmin, 290px);
+  max-height: min(36vmin, 305px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(0.14rem, 0.45vh, 0.3rem);
+  padding: 0.2rem 0.65rem;
+}
+
+.t3-circular-content .t3-ganesh-wrap {
+  width: clamp(48px, 7.6vmin, 68px);
+  height: clamp(48px, 7.6vmin, 68px);
+}
+
+.t3-circular-content .t3-heading-main {
+  font-size: clamp(1rem, 2.05vmin, 1.42rem);
+}
+
+.t3-circular-content .t3-mantra-text {
+  font-size: clamp(0.7rem, 1.28vmin, 0.86rem);
+  line-height: 1.46;
+}
+
+.t3-circular-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Split Portrait Layout (Bride: Frame Left + Mandala Right / Groom: Mandala Left + Frame Right) */
 .t3-split-content {
-  width: min(92vw, 1040px);
+  position: relative;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-.t3-split-content.align-left {
-  justify-content: flex-start;
-  padding-left: clamp(1rem, 5vw, 5.5rem);
+.t3-split-content.align-left .t3-spotlight-box {
+  transform: translate3d(-20vw, calc(var(--frame-h) * -0.006), 0);
 }
 
-.t3-split-content.align-right {
-  justify-content: flex-end;
-  padding-right: clamp(1rem, 5vw, 5.5rem);
+.t3-split-content.align-right .t3-spotlight-box {
+  transform: translate3d(20vw, calc(var(--frame-h) * -0.006), 0);
 }
 
 .t3-spotlight-box {
-  width: min(44vw, 430px);
+  width: calc(var(--frame-w) * 0.78 * 0.59);
+  max-height: calc(var(--frame-h) * 0.78 * 0.44);
   text-align: center;
-  padding: 1.5rem 1.8rem;
-  border-radius: 28px;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 250, 255, 0.72) 0%, rgba(255, 250, 255, 0.25) 100%);
-  backdrop-filter: blur(4px);
+  padding: 0.2rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.12rem, 0.45vh, 0.28rem);
+}
+
+.t3-spotlight-box .t3-script-accent {
+  font-size: clamp(1.65rem, 3.6vmin, 2.75rem);
+}
+
+.t3-spotlight-box .t3-spotlight-name-mr {
+  font-size: clamp(1.22rem, 2.5vmin, 1.88rem);
+}
+
+.t3-spotlight-box .t3-parents-text {
+  font-size: clamp(0.68rem, 1.15vmin, 0.82rem);
 }
 
 /* Marathi Typography Elements — Proportioned cleanly for the inner lotus aperture */
@@ -1227,16 +1343,20 @@ body {
     display: none;
   }
 
-  .t3-split-content.align-left,
-  .t3-split-content.align-right {
-    justify-content: center;
-    align-items: flex-end;
-    padding: 0 0 8vh;
+  .t3-split-content.align-left .t3-spotlight-box,
+  .t3-split-content.align-right .t3-spotlight-box {
+    transform: translate3d(0, 20vh, 0);
   }
 
   .t3-spotlight-box {
-    width: min(88vw, 360px);
-    padding: 1rem 1.2rem;
+    width: calc(var(--frame-w) * 0.56 * 0.62);
+    max-height: calc(var(--frame-h) * 0.56 * 0.44);
+    padding: 0.15rem 0.35rem;
+  }
+
+  .t3-circular-content {
+    width: min(48vmin, 310px);
+    max-height: min(48vmin, 320px);
   }
 
   .t3-framed-content {

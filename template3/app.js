@@ -340,86 +340,89 @@
   };
 
   // Curated visual choreography presets for each scene archetype
-  // Every asset smoothly interpolates between these keyframes — NOTHING pops abruptly!
+  // Section 1 (Ganesh): ONLY Image 3 (mandala_lineart, clockwise)
+  // Section 2 (Family / Cordial Invitation): ONLY Image 4 (mandala_outer + mandala_inner, anticlockwise)
+  // Section 3 (Bride & Groom Introduction): Image 3 (clockwise) + Image 2 (lotus_frame)
+  // Rest of sections (Sakharpuda, Halad, Wedding, Reception, Closing, Custom): unchanged!
   const CHOREO = {
     ganesh: {
-      chakraX: 0, chakraY: 0, chakraScale: 1.06, chakraSpin: 0,
-      lineartOp: 0.92, outerOp: 0.16, innerOp: 0.14,
-      frameScale: 1.0, frameOp: 0.99, frameY: 0,
-      cornerOp: 0.55, cornerScale: 1.0,
+      chakraX: 0, chakraY: 0, chakraScale: 1.3, chakraSpin: 0,
+      lineartOp: 0.98, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.92,
+      frameScale: 0.86, frameOp: 0.0, frameX: 0, frameY: 3,
+      cornerOp: 0.0, cornerScale: 1.03,
       portrait: 'none', flowerSpread: 0.0, flowerRot: 0,
     },
     family: {
-      chakraX: 0, chakraY: 0, chakraScale: 1.24, chakraSpin: 38,
-      lineartOp: 0.55, outerOp: 0.65, innerOp: 0.42,
-      frameScale: 1.0, frameOp: 0.99, frameY: 0,
-      cornerOp: 0.85, cornerScale: 0.98,
-      portrait: 'none', flowerSpread: 0.35, flowerRot: 8,
+      chakraX: 0, chakraY: 0, chakraScale: 1.38, chakraSpin: 56,
+      lineartOp: 0.0, outerOp: 0.98, innerOp: 0.96, porcelainOp: 0.94,
+      frameScale: 0.86, frameOp: 0.0, frameX: 0, frameY: -3,
+      cornerOp: 0.0, cornerScale: 1.03,
+      portrait: 'none', flowerSpread: 0.28, flowerRot: 8,
     },
     bride: {
-      // Matches Reference Image 4: Chakra + Bride Portrait glides RIGHT, Name on LEFT!
-      chakraX: 19.5, chakraY: 0, chakraScale: 1.02, chakraSpin: 110,
-      lineartOp: 0.38, outerOp: 1.0, innerOp: 1.0,
-      frameScale: 0.72, frameOp: 0.0, frameY: 4,
-      cornerOp: 0.32, cornerScale: 1.04,
-      portrait: 'bride', flowerSpread: -0.25, flowerRot: -10,
+      // Bride Intro: Image 3 (clockwise filigree around portrait) RIGHT + Image 2 (lotus frame) LEFT
+      chakraX: 20, chakraY: 0, chakraScale: 0.96, chakraSpin: 125,
+      lineartOp: 0.96, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
+      frameScale: 0.78, frameOp: 0.98, frameX: -20, frameY: 0,
+      cornerOp: 0.0, cornerScale: 1.04,
+      portrait: 'bride', flowerSpread: -0.22, flowerRot: -10,
     },
     groom: {
-      // Matches Reference Image 5: Chakra + Groom Portrait glides LEFT, Name on RIGHT!
-      chakraX: -19.5, chakraY: 0, chakraScale: 1.02, chakraSpin: 215,
-      lineartOp: 0.38, outerOp: 1.0, innerOp: 1.0,
-      frameScale: 0.72, frameOp: 0.0, frameY: -4,
-      cornerOp: 0.32, cornerScale: 1.04,
-      portrait: 'groom', flowerSpread: 0.25, flowerRot: 12,
+      // Groom Intro: Image 3 (clockwise filigree around portrait) LEFT + Image 2 (lotus frame) RIGHT
+      chakraX: -20, chakraY: 0, chakraScale: 0.96, chakraSpin: 215,
+      lineartOp: 0.96, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
+      frameScale: 0.78, frameOp: 0.98, frameX: 20, frameY: 0,
+      cornerOp: 0.0, cornerScale: 1.04,
+      portrait: 'groom', flowerSpread: 0.22, flowerRot: 12,
     },
     couple: {
-      // Chakra returns majestically to CENTER for Couple Union Announcement!
-      chakraX: 0, chakraY: 0, chakraScale: 1.18, chakraSpin: 290,
-      lineartOp: 0.75, outerOp: 0.88, innerOp: 0.72,
-      frameScale: 1.0, frameOp: 0.99, frameY: 0,
-      cornerOp: 0.78, cornerScale: 1.0,
+      // Bride & Groom Introduction Union: Image 3 (clockwise) + Image 2 (lotus frame) united at CENTER
+      chakraX: 0, chakraY: 0, chakraScale: 1.32, chakraSpin: 295,
+      lineartOp: 0.96, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 0.99, frameX: 0, frameY: 0,
+      cornerOp: 0.0, cornerScale: 1.0,
       portrait: 'none', flowerSpread: 0.1, flowerRot: -5,
     },
     sakharpuda: {
       chakraX: 0, chakraY: 0, chakraScale: 1.28, chakraSpin: 355,
-      lineartOp: 0.45, outerOp: 0.78, innerOp: 0.35,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.45, outerOp: 0.78, innerOp: 0.35, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.72, cornerScale: 0.99,
       portrait: 'none', flowerSpread: 0.45, flowerRot: 14,
     },
     halad: {
       chakraX: 0, chakraY: 0, chakraScale: 1.34, chakraSpin: 430,
-      lineartOp: 0.85, outerOp: 0.72, innerOp: 0.55,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.85, outerOp: 0.72, innerOp: 0.55, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.65, cornerScale: 1.02,
       portrait: 'none', flowerSpread: -0.15, flowerRot: -12,
     },
     wedding: {
       // Peak Royal Grandeur: all 3 mandala rings + lotus frame + corner filigree in harmony!
       chakraX: 0, chakraY: 0, chakraScale: 1.32, chakraSpin: 515,
-      lineartOp: 0.95, outerOp: 0.95, innerOp: 0.65,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.95, outerOp: 0.95, innerOp: 0.65, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.95, cornerScale: 0.98,
       portrait: 'none', flowerSpread: 0.3, flowerRot: 8,
     },
     reception: {
       chakraX: 0, chakraY: 0, chakraScale: 1.22, chakraSpin: 590,
-      lineartOp: 0.68, outerOp: 0.82, innerOp: 0.4,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.68, outerOp: 0.82, innerOp: 0.4, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.82, cornerScale: 1.01,
       portrait: 'none', flowerSpread: -0.2, flowerRot: -8,
     },
     closing: {
       chakraX: 0, chakraY: 0, chakraScale: 1.28, chakraSpin: 675,
-      lineartOp: 0.92, outerOp: 0.58, innerOp: 0.38,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.92, outerOp: 0.58, innerOp: 0.38, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.9, cornerScale: 0.99,
       portrait: 'none', flowerSpread: 0.2, flowerRot: 5,
     },
     custom: {
       chakraX: 0, chakraY: 0, chakraScale: 1.24, chakraSpin: 470,
-      lineartOp: 0.72, outerOp: 0.76, innerOp: 0.42,
-      frameScale: 1.0, frameOp: 1.0, frameY: 0,
+      lineartOp: 0.72, outerOp: 0.76, innerOp: 0.42, porcelainOp: 0.0,
+      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
       cornerOp: 0.75, cornerScale: 1.0,
       portrait: 'none', flowerSpread: 0.15, flowerRot: 6,
     },
@@ -473,6 +476,7 @@
 
   const assetCorner = document.getElementById('asset-corner-frame');
   const chakraHub = document.getElementById('chakra-hub');
+  const chakraPorcelain = document.getElementById('chakra-porcelain');
   const ringLineart = document.getElementById('asset-mandala-lineart');
   const ringOuter = document.getElementById('asset-mandala-outer');
   const ringInner = document.getElementById('asset-mandala-inner');
@@ -480,6 +484,8 @@
   const portraitBride = document.getElementById('portrait-bride');
   const portraitGroom = document.getElementById('portrait-groom');
   const frameHub = document.getElementById('frame-hub');
+  const depthBackHost = document.getElementById('t3-depth-back');
+  const depthFrontHost = document.getElementById('t3-depth-front');
 
   let sceneEls = [];
   let railDots = [];
@@ -562,19 +568,19 @@
             ? `<img src="${escapeHtml(data.ganesh.customImage)}" alt="श्री गणेश" />`
             : DEFAULT_GANESH_SVG;
           inner = `
-            <div class="t3-framed-content">
+            <div class="t3-circular-content">
               <div class="t3-ganesh-wrap">${ganeshMedia}</div>
               <h1 class="t3-heading-main">${escapeHtml(data.ganesh.caption)}</h1>
               <p class="t3-mantra-text">${escapeHtml(data.ganesh.mantra)}</p>
-              <p class="t3-kicker" style="margin-top:0.25rem">विवेक आणि स्नेहल शुभविवाह सोहळा</p>
+              <p class="t3-kicker" style="margin-top:0.2rem">विवेक आणि स्नेहल शुभविवाह सोहळा</p>
             </div>
           `;
         } else if (sc.id === 'family') {
           inner = `
-            <div class="t3-framed-content">
+            <div class="t3-circular-content">
               <span class="t3-kicker">॥ श्री गणेशाय नमः ॥</span>
               <h2 class="t3-heading-main">${escapeHtml(data.family.heading)}</h2>
-              <p class="t3-body-text" style="font-size:clamp(0.84rem,1.55vmin,1.02rem)">${escapeHtml(interpolateText(data.family.text))}</p>
+              <p class="t3-body-text" style="font-size:clamp(0.8rem,1.48vmin,0.98rem)">${escapeHtml(interpolateText(data.family.text))}</p>
               <p class="t3-parents-text">शुभविवाह सोहळ्यास आपली सपरिवार उपस्थिती प्रार्थनीय आहे.</p>
             </div>
           `;
@@ -736,6 +742,71 @@
   })).filter((item) => item.el);
 
   // =========================================================================
+  // 6B. 3D TELESCOPE / ASTEROID FLY-BY FLORAL DEPTH SYSTEM
+  //     Uses BOTH crisp normal flowers & real pre-blurred bokeh flowers:
+  //     Small in deep space behind the mandala -> sharp in mid-focus ->
+  //     accelerating radially outward, growing huge & increasingly bokeh-blurred
+  //     as they streak off the left/right front edge of the screen on scroll!
+  // =========================================================================
+  const FLYBY_SPECS = [
+    // Paired Crisp -> Pre-Blurred Bokeh Hero Cosmos (true optical lens transition!)
+    { sharp: 'assets/sprites/bloom_a_6.webp', blur: 'assets/sprites/bloom_a_1.webp', dirX: -0.92, dirY: -0.34, rx: 32, ry: 28, arcY: -6, baseW: 16.5, cycle: 2.8, offset: 0.22, spin: 48, idleSpd: 0.55, phase: 0.4 },
+    { sharp: 'assets/sprites/bloom_b_2.webp', blur: 'assets/sprites/bloom_a_2.webp', dirX: 0.94, dirY: -0.42, rx: 33, ry: 29, arcY: 5, baseW: 17.5, cycle: 3.1, offset: 0.78, spin: -44, idleSpd: 0.48, phase: 1.7 },
+    { sharp: 'assets/sprites/bloom_b_4.webp', blur: 'assets/sprites/bloom_a_3.webp', dirX: -0.88, dirY: 0.44, rx: 31, ry: 30, arcY: 7, baseW: 16.0, cycle: 2.6, offset: 1.35, spin: 52, idleSpd: 0.52, phase: 2.9 },
+    { sharp: 'assets/sprites/bloom_a_6.webp', blur: 'assets/sprites/bloom_a_1.webp', dirX: 0.90, dirY: 0.48, rx: 32, ry: 31, arcY: -7, baseW: 18.5, cycle: 3.3, offset: 2.05, spin: -56, idleSpd: 0.44, phase: 4.1 },
+
+    // Crisp Cosmos, Sweet Peas & Sprigs with dynamic optical Z-depth blur ramp
+    { sharp: 'assets/sprites/bloom_b_1.webp', blur: 'assets/sprites/bloom_a_2.webp', dirX: -0.98, dirY: 0.06, rx: 30, ry: 24, arcY: -5, baseW: 15.5, cycle: 2.9, offset: 0.52, spin: -38, idleSpd: 0.58, phase: 0.9 },
+    { sharp: 'assets/sprites/bloom_b_5.webp', blur: 'assets/sprites/bloom_a_3.webp', dirX: 0.96, dirY: 0.10, rx: 31, ry: 24, arcY: 6, baseW: 15.0, cycle: 2.7, offset: 1.08, spin: 42, idleSpd: 0.62, phase: 2.2 },
+    { sharp: 'assets/sprites/bloom_b_3.webp', blur: null, dirX: -0.78, dirY: -0.68, rx: 28, ry: 29, arcY: -4, baseW: 13.0, cycle: 3.0, offset: 1.68, spin: 64, idleSpd: 0.50, phase: 3.4 },
+    { sharp: 'assets/sprites/bloom_b_6.webp', blur: null, dirX: 0.80, dirY: -0.66, rx: 29, ry: 28, arcY: 5, baseW: 13.5, cycle: 2.5, offset: 2.38, spin: -60, idleSpd: 0.54, phase: 4.8 },
+    { sharp: 'assets/sprites/sprig_1.webp', blur: 'assets/sprites/bloom_a_2.webp', dirX: -0.82, dirY: 0.66, rx: 29, ry: 30, arcY: 6, baseW: 14.5, cycle: 3.4, offset: 0.92, spin: 34, idleSpd: 0.46, phase: 5.5 },
+    { sharp: 'assets/sprites/sprig_4.webp', blur: 'assets/sprites/bloom_a_3.webp', dirX: 0.84, dirY: 0.64, rx: 30, ry: 29, arcY: -5, baseW: 14.0, cycle: 2.8, offset: 1.88, spin: -36, idleSpd: 0.49, phase: 1.1 },
+
+    // High-Parallax 3D Sweeping Petals (fast foreground asteroid streaks along the sides!)
+    { sharp: 'assets/sprites/petal_4.webp', blur: null, dirX: -0.95, dirY: -0.18, rx: 27, ry: 24, arcY: -8, baseW: 6.2, cycle: 2.0, offset: 0.15, spin: 120, idleSpd: 0.72, phase: 0.3 },
+    { sharp: 'assets/sprites/petal_11.webp', blur: null, dirX: 0.95, dirY: 0.22, rx: 27, ry: 25, arcY: 8, baseW: 6.0, cycle: 2.1, offset: 0.65, spin: -115, idleSpd: 0.68, phase: 1.9 },
+    { sharp: 'assets/sprites/petal_1.webp', blur: null, dirX: -0.86, dirY: 0.34, rx: 26, ry: 26, arcY: 5, baseW: 5.6, cycle: 1.9, offset: 1.18, spin: 105, idleSpd: 0.75, phase: 3.2 },
+    { sharp: 'assets/sprites/petal_9.webp', blur: null, dirX: 0.88, dirY: -0.28, rx: 26, ry: 25, arcY: -6, baseW: 5.8, cycle: 2.2, offset: 1.62, spin: -110, idleSpd: 0.70, phase: 4.4 },
+    { sharp: 'assets/sprites/petal_6.webp', blur: null, dirX: -0.74, dirY: -0.58, rx: 25, ry: 27, arcY: -5, baseW: 5.4, cycle: 2.3, offset: 0.42, spin: 96, idleSpd: 0.66, phase: 2.5 },
+    { sharp: 'assets/sprites/petal_12.webp', blur: null, dirX: 0.76, dirY: 0.56, rx: 25, ry: 27, arcY: 6, baseW: 5.5, cycle: 2.0, offset: 1.44, spin: -102, idleSpd: 0.74, phase: 5.1 },
+  ];
+
+  const flybyNodes = [];
+
+  function initDepthFlybyField() {
+    if (!depthBackHost || !depthFrontHost) return;
+    depthBackHost.innerHTML = '';
+    depthFrontHost.innerHTML = '';
+    flybyNodes.length = 0;
+
+    FLYBY_SPECS.forEach((spec) => {
+      const node = document.createElement('div');
+      node.className = 't3-flyby-node';
+
+      const imgSharp = document.createElement('img');
+      imgSharp.className = 't3-flyby-img t3-flyby-sharp';
+      imgSharp.src = spec.sharp;
+      imgSharp.alt = '';
+      imgSharp.draggable = false;
+      node.appendChild(imgSharp);
+
+      let imgBlur = null;
+      if (spec.blur) {
+        imgBlur = document.createElement('img');
+        imgBlur.className = 't3-flyby-img t3-flyby-blur';
+        imgBlur.src = spec.blur;
+        imgBlur.alt = '';
+        imgBlur.draggable = false;
+        node.appendChild(imgBlur);
+      }
+
+      depthBackHost.appendChild(node);
+      flybyNodes.push({ spec, el: node, imgSharp, imgBlur, inFront: false });
+    });
+  }
+
+  // =========================================================================
   // 7. SMOOTH VIRTUAL SCROLL ENGINE (NO SCROLLBAR JUMP — SILKY PINNED STAGE!)
   // =========================================================================
   let targetProgress = 0;
@@ -854,8 +925,10 @@
       lineartOp: lerp(c0.lineartOp, c1.lineartOp, t),
       outerOp: lerp(c0.outerOp, c1.outerOp, t),
       innerOp: lerp(c0.innerOp, c1.innerOp, t),
+      porcelainOp: lerp(c0.porcelainOp || 0, c1.porcelainOp || 0, t),
       frameScale: lerp(c0.frameScale, c1.frameScale, t),
       frameOp: lerp(c0.frameOp, c1.frameOp, t),
+      frameX: lerp(c0.frameX || 0, c1.frameX || 0, t),
       frameY: lerp(c0.frameY, c1.frameY, t),
       cornerOp: lerp(c0.cornerOp, c1.cornerOp, t),
       cornerScale: lerp(c0.cornerScale, c1.cornerScale, t),
@@ -916,18 +989,25 @@
     const isNarrow = window.innerWidth <= 820;
 
     // 1) 3-LAYER CONCENTRIC CHAKRA + PORTRAIT HUB
-    //    (Continuous ultra-slow circular rotation + scroll-driven position & spin!)
+    //    Image 3 (mandala_lineart) = strictly CLOCKWISE (+)
+    //    Image 4 (mandala_outer + mandala_inner) = strictly ANTICLOCKWISE (-)
+    const isSplitPortrait = ch.brideOp > 0.05 || ch.groomOp > 0.05;
     const hubX = isNarrow ? 0 : ch.chakraX;
-    const hubY = isNarrow && (ch.brideOp > 0.1 || ch.groomOp > 0.1) ? -14 : ch.chakraY;
+    const hubY = isNarrow && isSplitPortrait ? -21 : ch.chakraY;
     const idleBreath = 1 + 0.018 * Math.sin(tSec * 0.7);
-    const hubScale = ch.chakraScale * (isNarrow ? 0.86 : 1) * idleBreath;
+    const narrowHubMult = isNarrow ? (isSplitPortrait ? 0.68 : 0.88) : 1;
+    const hubScale = ch.chakraScale * narrowHubMult * idleBreath;
 
     chakraHub.style.transform = `translate3d(calc(-50% + ${hubX.toFixed(2)}vw), calc(-50% + ${hubY.toFixed(2)}vh), 0) scale(${hubScale.toFixed(4)})`;
 
-    // Concentric rings spin continuously in opposing slow circular directions!
-    const lineartDeg = tSec * 3.1 + ch.chakraSpin * 0.35;
-    const outerDeg = tSec * 5.2 + ch.chakraSpin * 0.55;
-    const innerDeg = -tSec * 7.0 - ch.chakraSpin * 0.75;
+    if (chakraPorcelain) {
+      chakraPorcelain.style.opacity = ch.porcelainOp.toFixed(3);
+    }
+
+    // Image 3 rotates CLOCKWISE (+); Image 4 rotates ANTICLOCKWISE (-)
+    const lineartDeg = tSec * 3.8 + ch.chakraSpin * 0.42;
+    const outerDeg = -(tSec * 4.2 + ch.chakraSpin * 0.48);
+    const innerDeg = -(tSec * 5.6 + ch.chakraSpin * 0.58);
 
     ringLineart.style.opacity = ch.lineartOp.toFixed(3);
     ringLineart.style.transform = `translate3d(-50%, -50%, 0) rotate(${lineartDeg.toFixed(2)}deg)`;
@@ -945,10 +1025,13 @@
     portraitBride.style.opacity = ch.brideOp.toFixed(3);
     portraitGroom.style.opacity = ch.groomOp.toFixed(3);
 
-    // 2) ORNATE VERTICAL LOTUS FRAME
+    // 2) ORNATE VERTICAL LOTUS FRAME (Image 2 — glides smoothly to side for Bride/Groom & center for Couple/Events)
     const frameBreath = 1 + 0.008 * Math.sin(tSec * 0.65 + 1.0);
+    const fX = isNarrow ? 0 : ch.frameX;
+    const fY = isNarrow && isSplitPortrait ? 20 : ch.frameY;
+    const fScale = (isNarrow && isSplitPortrait ? 0.56 : ch.frameScale) * frameBreath;
     frameHub.style.opacity = ch.frameOp.toFixed(3);
-    frameHub.style.transform = `translate3d(-50%, calc(-50% + ${ch.frameY.toFixed(2)}vh), 0) scale(${(ch.frameScale * frameBreath).toFixed(4)})`;
+    frameHub.style.transform = `translate3d(calc(-50% + ${fX.toFixed(2)}vw), calc(-50% + ${fY.toFixed(2)}vh), 0) scale(${fScale.toFixed(4)})`;
 
     // 3) CORNER FILIGREE FRAME
     assetCorner.style.opacity = ch.cornerOp.toFixed(3);
@@ -1021,6 +1104,82 @@
       el.style.width = `${pw.toFixed(1)}px`;
       el.style.opacity = Math.min(0.95, op).toFixed(3);
       el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate3d(-50%, -50%, 0) rotate(${rot.toFixed(1)}deg)`;
+    }
+
+    // 5B) 3D TELESCOPE / ASTEROID FLY-BY FLORAL DEPTH FIELD
+    //     As smoothProgress advances, small flowers in deep background accelerate
+    //     toward the lens along curved radial side-trajectories, growing large +
+    //     progressively bokeh-blurred and streaking off the side-front of the screen!
+    const minDim = Math.min(vw, vh * 1.48) * (isNarrow ? 0.78 : 1);
+    for (let i = 0; i < flybyNodes.length; i++) {
+      const item = flybyNodes[i];
+      const sp = item.spec;
+
+      // Normalized cyclic depth progress u in [0, 1): advances as user scrolls down
+      const raw = (smoothProgress + sp.offset) % sp.cycle;
+      const u = ((raw + sp.cycle) % sp.cycle) / sp.cycle;
+
+      // Swap smoothly from back depth plane (behind mandala) to foreground bokeh plane
+      const shouldBeFront = u >= 0.48;
+      if (shouldBeFront !== item.inFront) {
+        item.inFront = shouldBeFront;
+        (shouldBeFront ? depthFrontHost : depthBackHost).appendChild(item.el);
+      }
+
+      // True perspective projection: z shrinks from 1.75 (far space) -> 0.16 (lens edge)
+      const z = lerp(1.75, 0.16, Math.pow(u, 1.18));
+      const persp = 0.44 / z; // ~0.25 far -> ~0.62 mid-focus -> ~2.75 foreground streak
+
+      // Radial slingshot trajectory curving past the side-front of the viewport
+      const radialBoost = 1 + 0.58 * u * u;
+      const idleAng = tSec * sp.idleSpd + sp.phase;
+      const idleX = Math.cos(idleAng) * (6 + 8 * persp * 0.4);
+      const idleY = Math.sin(idleAng * 0.85) * (5 + 6 * persp * 0.4);
+      const arcCurve = Math.sin(u * Math.PI) * sp.arcY;
+
+      const screenX =
+        (0.5 + (sp.dirX * sp.rx * persp * radialBoost) / 100) * vw + idleX;
+      const screenY =
+        (0.5 + (sp.dirY * sp.ry * persp * radialBoost + arcCurve) / 100) * vh + idleY;
+
+      // Size scales organically with perspective (small far away -> huge near lens)
+      const basePx = (sp.baseW / 100) * minDim;
+      const scale = Math.max(0.18, Math.min(3.15, persp * 0.92));
+
+      // Optical depth-of-field:
+      // - u < 0.18: subtle far-distance atmospheric softness
+      // - 0.18..0.52: crystal-sharp focal zone (normal crisp flower)
+      // - u > 0.52: progressive close-lens bokeh blur + crossfade to real blurred flower asset!
+      let blurPx = 0;
+      let bokehMix = 0;
+      if (u < 0.18) {
+        blurPx = ((0.18 - u) / 0.18) * 1.8;
+      } else if (u > 0.52) {
+        const nearT = (u - 0.52) / 0.48;
+        bokehMix = smoothstep(Math.min(1, nearT * 1.25));
+        // If paired with real pre-blurred asset, add gentler extra CSS bokeh; else full optical ramp
+        blurPx = Math.pow(nearT, 1.45) * (item.imgBlur ? 6.5 : 11.5);
+      }
+
+      // Smooth fade-in from distant depth & smooth fade-out past viewport side edge
+      const fadeIn = smoothstep(Math.min(1, u / 0.16));
+      const fadeOut = u > 0.88 ? 1 - smoothstep((u - 0.88) / 0.12) : 1;
+      const depthAlpha = Math.max(0, Math.min(0.96, fadeIn * fadeOut * (0.46 + 0.52 * Math.min(1, u * 1.8))));
+
+      const rotDeg = sp.spin * u + Math.sin(idleAng * 0.65) * 9 + sp.phase * 18;
+      const tiltX = Math.sin(idleAng * 0.5 + u * 3.1) * 14;
+      const tiltY = Math.cos(idleAng * 0.45 + u * 2.6) * 16;
+
+      item.el.style.width = `${basePx.toFixed(1)}px`;
+      item.el.style.height = `${basePx.toFixed(1)}px`;
+      item.el.style.opacity = depthAlpha.toFixed(3);
+      item.el.style.filter = blurPx > 0.35 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+      item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0) translate3d(-50%, -50%, 0) rotate(${rotDeg.toFixed(1)}deg) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg) scale(${scale.toFixed(4)})`;
+
+      if (item.imgBlur) {
+        item.imgBlur.style.opacity = bokehMix.toFixed(3);
+        item.imgSharp.style.opacity = (1 - bokehMix * 0.85).toFixed(3);
+      }
     }
 
     // 6) SCENE TEXT CROSS-CHOREOGRAPHY (Smooth blur + depth dissolve — feels stationary!)
@@ -1607,6 +1766,7 @@
   }
 
   // Boot Template 3
+  initDepthFlybyField();
   renderAllScenes();
   initSparkles();
   preloadAllSprites();
