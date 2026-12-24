@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'prathu_template3_marathi_v2';
+  const STORAGE_KEY = 'prathu_template3_marathi_v3';
 
   // =========================================================================
   // 1. MARATHI DATE & DAY (वार) AUTO-FORMATTER + PRESET LIBRARY
@@ -119,8 +119,8 @@
         text: '[परिवाराचे नाव] परिवार\nआपणांस सस्नेह आमंत्रित करीत आहे.',
       },
       couple: {
-        brideName: 'स्नेहल',
-        brideScript: 'Snehal',
+        brideName: 'अदिती',
+        brideScript: 'Aditi',
         brideParents: 'सौ. सुनिता व श्री. प्रदीप देशमुख यांची लाडकी कन्या',
         bridePhoto: '',
         groomName: 'विवेक',
@@ -235,7 +235,7 @@
   function interpolateText(template) {
     return String(template || '')
       .replace(/\[परिवाराचे नाव\]/g, data.family.familyName || '')
-      .replace(/\[वधूचे नाव\]/g, data.couple.brideName || 'स्नेहल')
+      .replace(/\[वधूचे नाव\]/g, data.couple.brideName || 'अदिती')
       .replace(/\[वराचे नाव\]/g, data.couple.groomName || 'विवेक');
   }
 
@@ -360,18 +360,18 @@
       portrait: 'none', flowerSpread: 0.28, flowerRot: 8,
     },
     bride: {
-      // Bride Intro: Image 3 (clockwise filigree around portrait) RIGHT + Image 2 (lotus frame) LEFT
-      chakraX: 20, chakraY: 0, chakraScale: 0.96, chakraSpin: 125,
-      lineartOp: 0.96, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
-      frameScale: 0.78, frameOp: 0.98, frameX: -20, frameY: 0,
+      // Bride Spotlight: Pastel Lotus Mandala + Circular Portrait (matches reference layout!)
+      chakraX: 20, chakraY: 0, chakraScale: 1.06, chakraSpin: 125,
+      lineartOp: 0.0, outerOp: 0.98, innerOp: 0.98, porcelainOp: 0.0,
+      frameScale: 0.82, frameOp: 0.0, frameX: 0, frameY: 3,
       cornerOp: 0.0, cornerScale: 1.04,
       portrait: 'bride', flowerSpread: -0.22, flowerRot: -10,
     },
     groom: {
-      // Groom Intro: Image 3 (clockwise filigree around portrait) LEFT + Image 2 (lotus frame) RIGHT
-      chakraX: -20, chakraY: 0, chakraScale: 0.96, chakraSpin: 215,
-      lineartOp: 0.96, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
-      frameScale: 0.78, frameOp: 0.98, frameX: 20, frameY: 0,
+      // Groom Spotlight: Pastel Lotus Mandala + Circular Portrait (matches reference layout!)
+      chakraX: -20, chakraY: 0, chakraScale: 1.06, chakraSpin: 215,
+      lineartOp: 0.0, outerOp: 0.98, innerOp: 0.98, porcelainOp: 0.0,
+      frameScale: 0.82, frameOp: 0.0, frameX: 0, frameY: -3,
       cornerOp: 0.0, cornerScale: 1.04,
       portrait: 'groom', flowerSpread: 0.22, flowerRot: 12,
     },
@@ -387,43 +387,44 @@
       chakraX: 0, chakraY: 0, chakraScale: 1.28, chakraSpin: 355,
       lineartOp: 0.45, outerOp: 0.78, innerOp: 0.35, porcelainOp: 0.0,
       frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.72, cornerScale: 0.99,
+      cornerOp: 0.0, cornerScale: 0.99,
       portrait: 'none', flowerSpread: 0.45, flowerRot: 14,
     },
     halad: {
-      chakraX: 0, chakraY: 0, chakraScale: 1.34, chakraSpin: 430,
-      lineartOp: 0.85, outerOp: 0.72, innerOp: 0.55, porcelainOp: 0.0,
-      frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.65, cornerScale: 1.02,
+      // Asymmetric Lavender & Gold 4-Corner Design Box ONLY (replaces mandala lineart & lotus box!)
+      chakraX: 0, chakraY: 0, chakraScale: 1.24, chakraSpin: 430,
+      lineartOp: 0.0, outerOp: 0.0, innerOp: 0.0, porcelainOp: 0.0,
+      frameScale: 0.9, frameOp: 0.0, frameX: 0, frameY: 2,
+      cornerOp: 1.0, cornerScale: 1.0,
       portrait: 'none', flowerSpread: -0.15, flowerRot: -12,
     },
     wedding: {
-      // Peak Royal Grandeur: all 3 mandala rings + lotus frame + corner filigree in harmony!
+      // Peak Royal Grandeur: all 3 mandala rings + lotus frame in harmony!
       chakraX: 0, chakraY: 0, chakraScale: 1.32, chakraSpin: 515,
       lineartOp: 0.95, outerOp: 0.95, innerOp: 0.65, porcelainOp: 0.0,
       frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.95, cornerScale: 0.98,
+      cornerOp: 0.0, cornerScale: 0.98,
       portrait: 'none', flowerSpread: 0.3, flowerRot: 8,
     },
     reception: {
       chakraX: 0, chakraY: 0, chakraScale: 1.22, chakraSpin: 590,
       lineartOp: 0.68, outerOp: 0.82, innerOp: 0.4, porcelainOp: 0.0,
       frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.82, cornerScale: 1.01,
+      cornerOp: 0.0, cornerScale: 1.01,
       portrait: 'none', flowerSpread: -0.2, flowerRot: -8,
     },
     closing: {
       chakraX: 0, chakraY: 0, chakraScale: 1.28, chakraSpin: 675,
       lineartOp: 0.92, outerOp: 0.58, innerOp: 0.38, porcelainOp: 0.0,
       frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.9, cornerScale: 0.99,
+      cornerOp: 0.0, cornerScale: 0.99,
       portrait: 'none', flowerSpread: 0.2, flowerRot: 5,
     },
     custom: {
       chakraX: 0, chakraY: 0, chakraScale: 1.24, chakraSpin: 470,
       lineartOp: 0.72, outerOp: 0.76, innerOp: 0.42, porcelainOp: 0.0,
       frameScale: 1.0, frameOp: 1.0, frameX: 0, frameY: 0,
-      cornerOp: 0.75, cornerScale: 1.0,
+      cornerOp: 0.0, cornerScale: 1.0,
       portrait: 'none', flowerSpread: 0.15, flowerRot: 6,
     },
   };
@@ -475,8 +476,13 @@
   const scrollHint = document.getElementById('t3-scroll-hint');
 
   const assetCorner = document.getElementById('asset-corner-frame');
+  const cfTl = document.getElementById('cf-tl');
+  const cfTr = document.getElementById('cf-tr');
+  const cfBl = document.getElementById('cf-bl');
+  const cfBr = document.getElementById('cf-br');
   const chakraHub = document.getElementById('chakra-hub');
   const chakraPorcelain = document.getElementById('chakra-porcelain');
+  const revealHalo = document.getElementById('t3-reveal-halo');
   const ringLineart = document.getElementById('asset-mandala-lineart');
   const ringOuter = document.getElementById('asset-mandala-outer');
   const ringInner = document.getElementById('asset-mandala-inner');
@@ -494,10 +500,11 @@
     const day = getMarathiDay(ev.date);
     const formattedDate = formatMarathiDate(ev.date);
     const isWedding = ev.kind === 'wedding';
+    const isHaldi = ev.kind === 'halad';
     const timeLabel = isWedding ? 'मुहूर्त' : 'वेळ';
 
     return `
-      <div class="t3-framed-content">
+      <div class="t3-framed-content${isHaldi ? ' t3-haldi-content' : ''}">
         <h2 class="t3-heading-main">${escapeHtml(ev.heading)}</h2>
         ${
           isWedding
@@ -572,7 +579,7 @@
               <div class="t3-ganesh-wrap">${ganeshMedia}</div>
               <h1 class="t3-heading-main">${escapeHtml(data.ganesh.caption)}</h1>
               <p class="t3-mantra-text">${escapeHtml(data.ganesh.mantra)}</p>
-              <p class="t3-kicker" style="margin-top:0.2rem">विवेक आणि स्नेहल शुभविवाह सोहळा</p>
+              <p class="t3-kicker" style="margin-top:0.2rem">${escapeHtml(data.couple.groomName)} आणि ${escapeHtml(data.couple.brideName)} शुभविवाह सोहळा</p>
             </div>
           `;
         } else if (sc.id === 'family') {
@@ -580,31 +587,49 @@
             <div class="t3-circular-content">
               <span class="t3-kicker">॥ श्री गणेशाय नमः ॥</span>
               <h2 class="t3-heading-main">${escapeHtml(data.family.heading)}</h2>
-              <p class="t3-body-text" style="font-size:clamp(0.8rem,1.48vmin,0.98rem)">${escapeHtml(interpolateText(data.family.text))}</p>
+              <p class="t3-body-text">${escapeHtml(interpolateText(data.family.text))}</p>
               <p class="t3-parents-text">शुभविवाह सोहळ्यास आपली सपरिवार उपस्थिती प्रार्थनीय आहे.</p>
             </div>
           `;
         } else if (sc.id === 'bride') {
+          const brideDisplay = data.couple.brideScript || data.couple.brideName;
           inner = `
             <div class="t3-split-content align-left">
               <div class="t3-spotlight-box">
-                <span class="t3-kicker">॥ वधू परिचय ॥</span>
-                ${data.couple.brideScript ? `<div class="t3-script-accent">${escapeHtml(data.couple.brideScript)}</div>` : ''}
-                <h2 class="t3-spotlight-name-mr">चि. सौ. का. ${escapeHtml(data.couple.brideName)}</h2>
-                <div class="t3-lotus-divider"><span>🪷</span></div>
-                ${data.couple.brideParents ? `<p class="t3-parents-text">${escapeHtml(data.couple.brideParents)}</p>` : ''}
+                <span class="t3-spotlight-kicker">॥ वधू परिचय ॥</span>
+                <h2 class="t3-luxury-name" translate="no">${escapeHtml(brideDisplay)}</h2>
+                <div class="t3-gold-lotus-divider" aria-hidden="true">
+                  <span class="t3-gold-dot"></span>
+                  <svg class="t3-gold-lotus-svg" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 4 C37 13 38 23 32 32 C26 23 27 13 32 4 Z" stroke="#b88735" stroke-width="1.9" fill="rgba(255,248,236,0.8)"/>
+                    <path d="M32 31 C22 25 18 17 20 9 C26 12 30 20 32 31 Z" stroke="#b88735" stroke-width="1.7" fill="rgba(255,248,236,0.7)"/>
+                    <path d="M32 31 C42 25 46 17 44 9 C38 12 34 20 32 31 Z" stroke="#b88735" stroke-width="1.7" fill="rgba(255,248,236,0.7)"/>
+                    <path d="M32 32 C19 31 11 25 8 18 C16 18 24 23 32 32 Z" stroke="#b88735" stroke-width="1.5" fill="rgba(255,248,236,0.55)"/>
+                    <path d="M32 32 C45 31 53 25 56 18 C48 18 40 23 32 32 Z" stroke="#b88735" stroke-width="1.5" fill="rgba(255,248,236,0.55)"/>
+                  </svg>
+                  <span class="t3-gold-dot"></span>
+                </div>
               </div>
             </div>
           `;
         } else if (sc.id === 'groom') {
+          const groomDisplay = data.couple.groomScript || data.couple.groomName;
           inner = `
             <div class="t3-split-content align-right">
               <div class="t3-spotlight-box">
-                <span class="t3-kicker">॥ वर परिचय ॥</span>
-                ${data.couple.groomScript ? `<div class="t3-script-accent">${escapeHtml(data.couple.groomScript)}</div>` : ''}
-                <h2 class="t3-spotlight-name-mr">चि. ${escapeHtml(data.couple.groomName)}</h2>
-                <div class="t3-lotus-divider"><span>🪷</span></div>
-                ${data.couple.groomParents ? `<p class="t3-parents-text">${escapeHtml(data.couple.groomParents)}</p>` : ''}
+                <span class="t3-spotlight-kicker">॥ वर परिचय ॥</span>
+                <h2 class="t3-luxury-name" translate="no">${escapeHtml(groomDisplay)}</h2>
+                <div class="t3-gold-lotus-divider" aria-hidden="true">
+                  <span class="t3-gold-dot"></span>
+                  <svg class="t3-gold-lotus-svg" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 4 C37 13 38 23 32 32 C26 23 27 13 32 4 Z" stroke="#b88735" stroke-width="1.9" fill="rgba(255,248,236,0.8)"/>
+                    <path d="M32 31 C22 25 18 17 20 9 C26 12 30 20 32 31 Z" stroke="#b88735" stroke-width="1.7" fill="rgba(255,248,236,0.7)"/>
+                    <path d="M32 31 C42 25 46 17 44 9 C38 12 34 20 32 31 Z" stroke="#b88735" stroke-width="1.7" fill="rgba(255,248,236,0.7)"/>
+                    <path d="M32 32 C19 31 11 25 8 18 C16 18 24 23 32 32 Z" stroke="#b88735" stroke-width="1.5" fill="rgba(255,248,236,0.55)"/>
+                    <path d="M32 32 C45 31 53 25 56 18 C48 18 40 23 32 32 Z" stroke="#b88735" stroke-width="1.5" fill="rgba(255,248,236,0.55)"/>
+                  </svg>
+                  <span class="t3-gold-dot"></span>
+                </div>
               </div>
             </div>
           `;
@@ -897,10 +922,25 @@
   btnNext.addEventListener('click', () => goToScene(Math.round(targetProgress) + 1));
 
   // =========================================================================
-  // 8. MAIN 60/120FPS CHOREOGRAPHY + CONTINUOUS IDLE MOTION-GRAPHICS LOOP
+  // 8. MAIN 60/120FPS CHOREOGRAPHY + RADIAL LINE-ART REVEAL + IDLE MOTION LOOP
+  //    On load: pure serene frame -> soft outward-expanding radial fade-in mask
+  //    reveals the circular floral line art simultaneously in all 360° directions
+  //    from the innermost golden ring out to the outer petals & detailing ->
+  //    once reveal completes, all motion graphics smoothly wake up!
   // =========================================================================
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoothstep = (t) => t * t * (3 - 2 * t);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+  let revealStarted = false;
+  let revealStartMs = 0;
+  let revealCleared = false;
+  let animTime = 0; // Integrated idle motion clock: stays 0 during reveal, then ramps smoothly!
+
+  const REVEAL_DELAY_S = 0.42;
+  const REVEAL_DUR_S = 2.45;
+  const MOTION_RAMP_S = 1.15;
 
   function getChoreoAt(p) {
     const maxIdx = Math.max(0, scenes.length - 1);
@@ -942,7 +982,6 @@
   function renderFrame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
     lastFrameTime = now;
-    const tSec = now * 0.001;
 
     // Gentle magnetic settle to nearest scene when user pauses scrolling (~280ms)
     if (!touching && lastWheelTime > 0 && now - lastWheelTime > 280) {
@@ -962,6 +1001,56 @@
     smoothProgress += (targetProgress - smoothProgress) * easeFactor;
     if (Math.abs(targetProgress - smoothProgress) < 0.0001) {
       smoothProgress = targetProgress;
+    }
+
+    // Opening Outward Radial Mask Reveal Timeline
+    // If user scrolls early, gracefully complete the reveal so navigation is never blocked
+    if (revealStarted && targetProgress > 0.03 && !revealCleared) {
+      revealStartMs = Math.min(revealStartMs, now - (REVEAL_DELAY_S + REVEAL_DUR_S + MOTION_RAMP_S) * 1000);
+    }
+
+    const revealElapsed = revealStarted ? Math.max(0, (now - revealStartMs) * 0.001) : 0;
+    const rawReveal = revealStarted ? clamp01((revealElapsed - REVEAL_DELAY_S) / REVEAL_DUR_S) : 0;
+    const revealEase = easeInOutSine(rawReveal);
+
+    // Motion graphics stay still during line-art reveal, then wake up smoothly once reveal ends!
+    const motionRamp = revealStarted
+      ? smoothstep(clamp01((revealElapsed - (REVEAL_DELAY_S + REVEAL_DUR_S)) / MOTION_RAMP_S))
+      : 0;
+    animTime += dt * motionRamp;
+    const tSec = animTime;
+
+    // Inner Ganesh text & porcelain glow softly fade in as the outward reveal finishes
+    const introContentVis = revealStarted
+      ? smoothstep(clamp01((revealElapsed - (REVEAL_DELAY_S + REVEAL_DUR_S - 0.35)) / 0.85))
+      : 0;
+
+    // Apply soft outward-expanding radial fade-in mask to #asset-mandala-lineart
+    if (!revealCleared) {
+      if (rawReveal >= 1) {
+        revealCleared = true;
+        ringLineart.style.webkitMaskImage = 'none';
+        ringLineart.style.maskImage = 'none';
+        if (revealHalo) revealHalo.style.opacity = '0';
+      } else {
+        // Expands simultaneously in all 360° directions from innermost circular ring (~20%)
+        // out across petals, branches, curves, and outer golden detailing (~56%+)
+        const innerR = -10 + revealEase * 76;     // -10% -> 66%
+        const feather = 15 + revealEase * 11;     // soft feathered radial edge (15%..26%)
+        const midR = Math.max(0, innerR + feather * 0.48);
+        const outerR = Math.max(0.1, innerR + feather);
+        const solidR = Math.max(0, innerR);
+        const maskStr = `radial-gradient(circle at 50% 50%, rgba(0,0,0,1) ${solidR.toFixed(2)}%, rgba(0,0,0,0.52) ${midR.toFixed(2)}%, rgba(0,0,0,0) ${outerR.toFixed(2)}%)`;
+        ringLineart.style.webkitMaskImage = maskStr;
+        ringLineart.style.maskImage = maskStr;
+
+        if (revealHalo) {
+          const haloScale = 0.32 + revealEase * 0.86;
+          const haloOp = Math.sin(rawReveal * Math.PI) * 0.48;
+          revealHalo.style.opacity = haloOp.toFixed(3);
+          revealHalo.style.transform = `translate3d(-50%, -50%, 0) scale(${haloScale.toFixed(4)})`;
+        }
+      }
     }
 
     scrollVelocity = (smoothProgress - prevSmooth) / dt;
@@ -992,16 +1081,20 @@
     //    Image 3 (mandala_lineart) = strictly CLOCKWISE (+)
     //    Image 4 (mandala_outer + mandala_inner) = strictly ANTICLOCKWISE (-)
     const isSplitPortrait = ch.brideOp > 0.05 || ch.groomOp > 0.05;
+    const isCircularOnly = ch.porcelainOp > 0.15;
     const hubX = isNarrow ? 0 : ch.chakraX;
-    const hubY = isNarrow && isSplitPortrait ? -21 : ch.chakraY;
-    const idleBreath = 1 + 0.018 * Math.sin(tSec * 0.7);
-    const narrowHubMult = isNarrow ? (isSplitPortrait ? 0.68 : 0.88) : 1;
+    // Phone Aditi/Vivek layout: Big pastel mandala + circular portrait sits centered below the top calligraphy name (+8.5vh)!
+    const hubY = isNarrow && isSplitPortrait ? 8.5 : ch.chakraY;
+    const idleBreath = 1 + 0.018 * Math.sin(tSec * 0.7) * motionRamp;
+    // On mobile portrait, give mandala full width for both circular scenes AND Aditi/Vivek portrait spotlights!
+    const narrowHubMult = isNarrow ? (isSplitPortrait ? 1.05 : isCircularOnly ? 1.04 : 0.92) : 1;
     const hubScale = ch.chakraScale * narrowHubMult * idleBreath;
 
     chakraHub.style.transform = `translate3d(calc(-50% + ${hubX.toFixed(2)}vw), calc(-50% + ${hubY.toFixed(2)}vh), 0) scale(${hubScale.toFixed(4)})`;
 
     if (chakraPorcelain) {
-      chakraPorcelain.style.opacity = ch.porcelainOp.toFixed(3);
+      const porcVis = smoothProgress < 0.5 ? ch.porcelainOp * introContentVis : ch.porcelainOp;
+      chakraPorcelain.style.opacity = porcVis.toFixed(3);
     }
 
     // Image 3 rotates CLOCKWISE (+); Image 4 rotates ANTICLOCKWISE (-)
@@ -1028,14 +1121,26 @@
     // 2) ORNATE VERTICAL LOTUS FRAME (Image 2 — glides smoothly to side for Bride/Groom & center for Couple/Events)
     const frameBreath = 1 + 0.008 * Math.sin(tSec * 0.65 + 1.0);
     const fX = isNarrow ? 0 : ch.frameX;
-    const fY = isNarrow && isSplitPortrait ? 20 : ch.frameY;
-    const fScale = (isNarrow && isSplitPortrait ? 0.56 : ch.frameScale) * frameBreath;
+    const fY = isNarrow && isSplitPortrait ? 21 : ch.frameY;
+    const fScale = (isNarrow && isSplitPortrait ? 0.64 : ch.frameScale) * frameBreath;
     frameHub.style.opacity = ch.frameOp.toFixed(3);
     frameHub.style.transform = `translate3d(calc(-50% + ${fX.toFixed(2)}vw), calc(-50% + ${fY.toFixed(2)}vh), 0) scale(${fScale.toFixed(4)})`;
 
-    // 3) CORNER FILIGREE FRAME
+    // 3) ASYMMETRIC 4-CORNER FILIGREE DESIGN BOX (Haldi Ceremony — smooth diagonal unfurl + gentle idle sway!)
     assetCorner.style.opacity = ch.cornerOp.toFixed(3);
-    assetCorner.style.transform = `translate3d(-50%, -50%, 0) scale(${(ch.cornerScale + 0.008 * Math.sin(tSec * 0.5)).toFixed(4)})`;
+    const cornerBreath = ch.cornerScale + 0.008 * Math.sin(tSec * 0.55) * motionRamp;
+    assetCorner.style.transform = `translate3d(-50%, -50%, 0) scale(${cornerBreath.toFixed(4)})`;
+    if (ch.cornerOp > 0.005) {
+      const unfurl = (1 - ch.cornerOp) * 28;
+      const sway1 = Math.sin(tSec * 0.72) * 1.15 * motionRamp;
+      const sway2 = Math.cos(tSec * 0.64 + 1.2) * 1.35 * motionRamp;
+      const float1 = Math.sin(tSec * 0.58 + 0.5) * 3.0 * motionRamp;
+      const float2 = Math.cos(tSec * 0.52 + 1.8) * 3.2 * motionRamp;
+      if (cfTl) cfTl.style.transform = `translate3d(${(-unfurl - float1).toFixed(2)}px, ${(-unfurl - float1 * 0.7).toFixed(2)}px, 0) rotate(${sway1.toFixed(2)}deg)`;
+      if (cfTr) cfTr.style.transform = `translate3d(${(unfurl + float2).toFixed(2)}px, ${(-unfurl - float2 * 0.7).toFixed(2)}px, 0) rotate(${(-sway2).toFixed(2)}deg)`;
+      if (cfBl) cfBl.style.transform = `translate3d(${(-unfurl - float2).toFixed(2)}px, ${(unfurl + float2 * 0.7).toFixed(2)}px, 0) rotate(${sway2.toFixed(2)}deg)`;
+      if (cfBr) cfBr.style.transform = `translate3d(${(unfurl + float1).toFixed(2)}px, ${(unfurl + float1 * 0.7).toFixed(2)}px, 0) rotate(${(-sway1 * 0.85).toFixed(2)}deg)`;
+    }
 
     // 4) INDEPENDENT FLORAL BLOOMS & BOTANICAL LEAVES
     //    Each sprite blends its scroll-transition offset + its unique slow idle dance!
@@ -1080,10 +1185,21 @@
       const transY = spec.py * ch.flowerSpread * (vh / 100) + Math.cos(smoothProgress * 1.15 + spec.phase) * 8;
       const transRot = ch.flowerRot * (spec.px >= 0 ? 0.65 : -0.65);
 
-      const finalX = (spec.x / 100) * vw + transX + idleX;
-      const finalY = (spec.y / 100) * vh + transY + idleY;
+      // On portrait phones, keep side/corner blooms strictly in the extreme top/bottom corners
+      // so zero static flowers ever sit behind the text or Bride/Groom name!
+      let anchorY = spec.y;
+      let anchorX = spec.x;
+      if (isNarrow) {
+        if (anchorY > 18 && anchorY < 50) anchorY = 10;
+        else if (anchorY >= 50 && anchorY < 86) anchorY = isSplitPortrait ? 92 : 89;
+        if (anchorX > 16 && anchorX < 50) anchorX = 8;
+        else if (anchorX >= 50 && anchorX < 84) anchorX = 92;
+      }
+
+      const finalX = (anchorX / 100) * vw + transX * (isNarrow ? 0.55 : 1) + idleX * (isNarrow ? 0.7 : 1);
+      const finalY = (anchorY / 100) * vh + transY * (isNarrow ? 0.55 : 1) + idleY * (isNarrow ? 0.7 : 1);
       const finalRot = spec.rot + transRot + idleRot;
-      const finalW = (spec.w / 100) * Math.min(vw, vh * 1.55) * sizeScale;
+      const finalW = (spec.w / 100) * Math.min(vw, vh * 1.55) * (isNarrow ? 0.85 : sizeScale);
 
       el.style.width = `${finalW.toFixed(1)}px`;
       el.style.transform = `translate3d(${finalX.toFixed(1)}px, ${finalY.toFixed(1)}px, 0) translate3d(-50%, -50%, 0) rotate(${finalRot.toFixed(2)}deg) scale(${idleS.toFixed(4)})`;
@@ -1093,11 +1209,16 @@
     for (let i = 0; i < petalNodes.length; i++) {
       const { spec, el } = petalNodes[i];
       const ang = tSec * spec.speed + spec.phase;
-      const driftX = Math.sin(ang) * 26 + Math.cos(smoothProgress * 1.5 + spec.phase) * 34;
-      const driftY = Math.cos(ang * 0.85) * 20 + Math.sin(smoothProgress * 1.5 + spec.phase) * 26;
+      const driftX = Math.sin(ang) * (isNarrow ? 14 : 26) + Math.cos(smoothProgress * 1.5 + spec.phase) * (isNarrow ? 18 : 34);
+      const driftY = Math.cos(ang * 0.85) * (isNarrow ? 12 : 20) + Math.sin(smoothProgress * 1.5 + spec.phase) * (isNarrow ? 16 : 26);
       const rot = tSec * spec.spin + smoothProgress * 55 * (i % 2 === 0 ? 1 : -1);
+      // Keep floating petals in upper/lower sky bands on portrait phones so center text stays spotless
+      let basePy = spec.y;
+      if (isNarrow && basePy > 24 && basePy < 76) {
+        basePy = basePy < 50 ? 14 + (i % 3) * 4 : 84 + (i % 3) * 4;
+      }
       const px = (spec.x / 100) * vw + driftX;
-      const py = (spec.y / 100) * vh + driftY;
+      const py = (basePy / 100) * vh + driftY;
       const pw = (spec.w / 100) * Math.min(vw, vh * 1.5) * sizeScale;
       const op = 0.58 + 0.25 * Math.sin(ang * 1.2) + motionEnergy * 0.08;
 
@@ -1110,7 +1231,10 @@
     //     As smoothProgress advances, small flowers in deep background accelerate
     //     toward the lens along curved radial side-trajectories, growing large +
     //     progressively bokeh-blurred and streaking off the side-front of the screen!
-    const minDim = Math.min(vw, vh * 1.48) * (isNarrow ? 0.78 : 1);
+    //     Portrait Phone Mode: routes fly-by trajectories cleanly around the central text
+    //     safe-zone toward the 4 outer corners & top/bottom edges so NO flower collides with text!
+    const isPortraitPhone = isNarrow || vh > vw * 1.05;
+    const minDim = Math.min(vw, vh * 1.48) * (isNarrow ? 0.68 : 1);
     for (let i = 0; i < flybyNodes.length; i++) {
       const item = flybyNodes[i];
       const sp = item.spec;
@@ -1119,32 +1243,87 @@
       const raw = (smoothProgress + sp.offset) % sp.cycle;
       const u = ((raw + sp.cycle) % sp.cycle) / sp.cycle;
 
-      // Swap smoothly from back depth plane (behind mandala) to foreground bokeh plane
-      const shouldBeFront = u >= 0.48;
-      if (shouldBeFront !== item.inFront) {
-        item.inFront = shouldBeFront;
-        (shouldBeFront ? depthFrontHost : depthBackHost).appendChild(item.el);
-      }
-
       // True perspective projection: z shrinks from 1.75 (far space) -> 0.16 (lens edge)
       const z = lerp(1.75, 0.16, Math.pow(u, 1.18));
       const persp = 0.44 / z; // ~0.25 far -> ~0.62 mid-focus -> ~2.75 foreground streak
 
-      // Radial slingshot trajectory curving past the side-front of the viewport
+      // Radial slingshot trajectory curving past the side-front / outer corners of the viewport
       const radialBoost = 1 + 0.58 * u * u;
       const idleAng = tSec * sp.idleSpd + sp.phase;
-      const idleX = Math.cos(idleAng) * (6 + 8 * persp * 0.4);
-      const idleY = Math.sin(idleAng * 0.85) * (5 + 6 * persp * 0.4);
+      const idleX = Math.cos(idleAng) * (6 + 8 * persp * 0.4) * (isPortraitPhone ? 0.65 : 1);
+      const idleY = Math.sin(idleAng * 0.85) * (5 + 6 * persp * 0.4) * (isPortraitPhone ? 0.65 : 1);
       const arcCurve = Math.sin(u * Math.PI) * sp.arcY;
 
-      const screenX =
-        (0.5 + (sp.dirX * sp.rx * persp * radialBoost) / 100) * vw + idleX;
-      const screenY =
-        (0.5 + (sp.dirY * sp.ry * persp * radialBoost + arcCurve) / 100) * vh + idleY;
+      let offXPct = sp.dirX * sp.rx * persp * radialBoost;
+      let offYPct = sp.dirY * sp.ry * persp * radialBoost + arcCurve;
+
+      if (isPortraitPhone) {
+        // Steer vertical phone trajectories away from the text safe zone toward the 4 outer corners
+        const ySign = sp.dirY >= 0 ? 1 : -1;
+        const xSign = sp.dirX >= 0 ? 1 : -1;
+        const portraitDirY = ySign * Math.max(0.68, Math.abs(sp.dirY) * 1.48);
+        const portraitDirX = xSign * Math.max(0.76, Math.abs(sp.dirX));
+        offXPct = portraitDirX * (34 + sp.rx * 0.85 * persp * radialBoost);
+        offYPct = portraitDirY * (28 + sp.ry * 0.96 * persp * radialBoost) + arcCurve * 0.4;
+      }
+
+      // Smooth Gravitational Safe-Zone Exclusion around active text (prevents ANY flower
+      // from sitting behind SNEHAL / VIVEK or center Marathi copy on both Desktop & Phone!)
+      let safeX = 0;
+      let safeY = 0;
+      let safeRx = isPortraitPhone ? 40 : 25;
+      let safeRy = isPortraitPhone ? 28 : 24;
+      if (isSplitPortrait) {
+        if (isPortraitPhone) {
+          // Phone split: Aditi/Vivek calligraphy name lives at top (0, -29%)
+          safeX = 0;
+          safeY = -29;
+          safeRx = 44;
+          safeRy = 18;
+        } else {
+          // Desktop split: Bride name at (-20%, 0), Groom name at (+20%, 0)
+          safeX = ch.groomOp >= ch.brideOp ? 20 : -20;
+          safeY = 0;
+          safeRx = 26;
+          safeRy = 22;
+        }
+      }
+
+      const dxS = (offXPct - safeX) / safeRx;
+      const dyS = (offYPct - safeY) / safeRy;
+      const dSafe = Math.hypot(dxS, dyS);
+      let safeFade = 1;
+      if (dSafe < 1.38) {
+        // Gently slingshot flower radially outside the text safe ellipse
+        const push = smoothstep(1 - dSafe / 1.38);
+        const ux = dSafe > 0.001 ? dxS / dSafe : (sp.dirX >= 0 ? 1 : -1);
+        const uy = dSafe > 0.001 ? dyS / dSafe : (sp.dirY >= 0 ? 1 : -1);
+        const targetR = 1.38;
+        const pushedX = safeX + ux * safeRx * targetR;
+        const pushedY = safeY + uy * safeRy * targetR;
+        offXPct = lerp(offXPct, pushedX, push * 0.92);
+        offYPct = lerp(offYPct, pushedY, push * 0.92);
+        if (dSafe < 0.95) {
+          safeFade = smoothstep(Math.max(0, (dSafe - 0.45) / 0.50));
+        }
+      }
+
+      const screenX = (0.5 + offXPct / 100) * vw + idleX;
+      const screenY = (0.5 + offYPct / 100) * vh + idleY;
+
+      // Only promote from back depth plane (z:5, behind mandala & text) to foreground bokeh plane (z:22)
+      // AFTER the flower has cleared the active text safe zone!
+      const clearOfCenter = isPortraitPhone
+        ? (Math.abs(offXPct) > 42 || Math.abs(offYPct - safeY) > safeRy + 8) && u >= 0.62
+        : dSafe >= 1.15 && u >= 0.50;
+      if (clearOfCenter !== item.inFront) {
+        item.inFront = clearOfCenter;
+        (clearOfCenter ? depthFrontHost : depthBackHost).appendChild(item.el);
+      }
 
       // Size scales organically with perspective (small far away -> huge near lens)
       const basePx = (sp.baseW / 100) * minDim;
-      const scale = Math.max(0.18, Math.min(3.15, persp * 0.92));
+      const scale = Math.max(0.18, Math.min(isPortraitPhone ? 2.5 : 3.15, persp * (isPortraitPhone ? 0.78 : 0.92)));
 
       // Optical depth-of-field:
       // - u < 0.18: subtle far-distance atmospheric softness
@@ -1164,7 +1343,7 @@
       // Smooth fade-in from distant depth & smooth fade-out past viewport side edge
       const fadeIn = smoothstep(Math.min(1, u / 0.16));
       const fadeOut = u > 0.88 ? 1 - smoothstep((u - 0.88) / 0.12) : 1;
-      const depthAlpha = Math.max(0, Math.min(0.96, fadeIn * fadeOut * (0.46 + 0.52 * Math.min(1, u * 1.8))));
+      const depthAlpha = Math.max(0, Math.min(0.96, fadeIn * fadeOut * safeFade * (0.46 + 0.52 * Math.min(1, u * 1.8))));
 
       const rotDeg = sp.spin * u + Math.sin(idleAng * 0.65) * 9 + sp.phase * 18;
       const tiltX = Math.sin(idleAng * 0.5 + u * 3.1) * 14;
@@ -1195,15 +1374,16 @@
       }
 
       const vis = Math.max(0, 1 - absDist * 1.28);
-      const easedVis = smoothstep(vis);
-      const scale = 1 - absDist * 0.055;
-      const blur = absDist * 4.5;
+      const easedVis = smoothstep(vis) * (i === 0 ? introContentVis : 1);
+      const introScale = i === 0 ? 0.94 + 0.06 * introContentVis : 1;
+      const scale = (1 - absDist * 0.055) * introScale;
+      const blur = absDist * 4.5 + (i === 0 ? (1 - introContentVis) * 3.0 : 0);
       const shiftY = dist * 16; // ultra-subtle breath, NOT a scrolling page!
 
       el.style.opacity = easedVis.toFixed(3);
       el.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
       el.style.filter = blur > 0.25 ? `blur(${blur.toFixed(2)}px)` : 'none';
-      el.classList.toggle('is-active', absDist < 0.35);
+      el.classList.toggle('is-active', absDist < 0.35 && (i !== 0 || introContentVis > 0.5));
     }
 
     requestAnimationFrame(renderFrame);
@@ -1441,7 +1621,7 @@
       <!-- 3. Bride & Groom -->
       <div class="ed-card collapsed">
         <div class="ed-card-head">
-          <span class="ed-card-title">३. वधू-वर परिचय (स्नेहल व विवेक)</span>
+          <span class="ed-card-title">३. वधू-वर परिचय (अदिती व विवेक)</span>
         </div>
         <div class="ed-card-body">
           <div class="ed-grid-2">
@@ -1742,15 +1922,25 @@
     const imgs = Array.from(document.querySelectorAll('#t3-stage img'));
     let done = 0;
     const total = Math.max(1, imgs.length);
+    let dismissed = false;
+
+    const dismissPreloader = () => {
+      if (dismissed) return;
+      dismissed = true;
+      preloaderLabel.textContent = 'शुभमंगल स्वागतम्!';
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        // Begin the soft outward-expanding radial line-art reveal right after preloader clears
+        revealStarted = true;
+        revealStartMs = performance.now();
+      }, 240);
+    };
 
     const bump = () => {
       done += 1;
       const pct = Math.min(100, Math.round((done / total) * 100));
       preloaderBar.style.width = `${pct}%`;
-      if (done >= total) {
-        preloaderLabel.textContent = 'शुभमंगल स्वागतम्!';
-        setTimeout(() => preloader.classList.add('hidden'), 260);
-      }
+      if (done >= total) dismissPreloader();
     };
 
     imgs.forEach((im) => {
@@ -1762,7 +1952,7 @@
     });
 
     // Safety timeout so preloader never stalls
-    setTimeout(() => preloader.classList.add('hidden'), 2400);
+    setTimeout(dismissPreloader, 2400);
   }
 
   // Boot Template 3
